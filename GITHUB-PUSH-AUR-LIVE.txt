@@ -1,0 +1,48 @@
+AYAN TRUSTED DEALING — Push to GitHub and Go Live
+=========================================================
+
+THIS PACKAGE IS READY FOR GITHUB. This folder itself becomes the
+repository. Do NOT push the source-code folder from inside the old zip:
+it had no .gitignore, and its paths pointed to a parent folder.
+
+STEP 1: Create an empty PRIVATE repository on GitHub
+  Name: ayan-trusted-dealing
+  Do not add a README, .gitignore or licence.
+
+STEP 2: Unzip this package, open a terminal in the unzipped folder, then:
+  git init
+  git add .
+  git commit -m "AYAN TRUSTED DEALING website"
+  git branch -M main
+  git remote add origin https://github.com/YOUR-USERNAME/ayan-trusted-dealing.git
+  git push -u origin main
+
+  A .gitignore is already included: node_modules, dist, .env and the
+  database will NOT be uploaded to GitHub. Never push your .env file.
+
+STEP 3: Go live on Render (GitHub Pages will not work, because the
+back end runs on Node.js)
+  render.com -> New -> Web Service -> connect your GitHub repository
+  Build Command:  npm install && npm run build
+  Start Command:  npm start
+  Environment Variable: ADMIN_SETUP_CODE = your private secret code
+
+  Free-tier notes: free web services spin down after a period of
+  inactivity, so the first visit after a quiet period can take a while
+  to load, and the free tier has no persistent disk. Use the free tier
+  for testing; for the live business, use a paid instance with a
+  persistent disk (see Step 4). Check Render's current free-tier terms,
+  as they may change.
+
+STEP 4: Keep the database safe
+  Accounts and orders are stored in data/app.db. On Render, attach a
+  persistent disk and set DATABASE_PATH to a path on that disk,
+  otherwise your data may be lost when the service restarts.
+
+  Administrator setup: if you do not set ADMIN_SETUP_CODE, the server
+  generates a code automatically on first start and prints it in the
+  server console (Render: Logs) and in data/admin-setup-code.txt.
+
+The Admin Panel opens only through its separate path:
+  https://your-site/ayan-admin-panel
+Never share this path or your setup code with anyone.

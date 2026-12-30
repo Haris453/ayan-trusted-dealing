@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Sora", system-ui, sans-serif;
+}
+
+/* AYAN TRUSTED DEALING — dark black-shark premium theme (always dark,
+   as requested), emerald/teal current over near-black depths. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0618;
+  --surface: #17102e;
+  --surface-2: #20163f;
+  --text: #fff8e7;
+  --dim: #c9bce0;
+  --border: #3a2a5e;
+  --accent: #00e676;
+  --accent-2: #00bfa5;
+  --gold: #f5c451;
+  --on-accent: #03130a;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+
+img, video, svg {
+  max-width: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Animated emerald gradient text */
+.grad-text {
+  background: linear-gradient(90deg, #fff6d8, #f5c451, #00e676, #c084fc, #f5c451, #fff6d8);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: grad-slide 6s ease-in-out infinite;
+}
+@keyframes grad-slide {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Floating (hero shark, chips, cards) */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
+.floaty { animation: floaty 5s ease-in-out infinite; }
+.floaty-slow { animation: floaty 8s ease-in-out infinite; }
+
+/* Marquee ticker */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+/* Scroll reveal (transform only — content stays visible/operable) */
+.reveal {
+  transform: translateY(24px);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.revealed {
+  transform: translateY(0);
+}
+
+/* Pop-in for modals / popup ad */
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.92) translateY(16px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.pop-in { animation: pop-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.fade-in { animation: fade-in 0.25s ease both; }
+
+@keyframes slide-in-right {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.slide-in-right { animation: slide-in-right 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+/* Glowing pulse ring on primary CTAs */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.45), 0 8px 30px rgba(0, 230, 118, 0.25); }
+  50% { box-shadow: 0 0 0 8px rgba(0, 230, 118, 0), 0 8px 38px rgba(0, 230, 118, 0.45); }
+}
+.glow-pulse { animation: glow-pulse 2.6s ease-in-out infinite; }
+
+/* Tilt/lift tiles */
+.tile {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+.tile:hover {
+  transform: translateY(-6px) rotateX(2deg) rotateY(-2deg);
+  border-color: rgba(0, 230, 118, 0.55);
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(0, 230, 118, 0.14);
+}
+
+/* Rising bubbles backdrop */
+.bubbles {
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(0, 230, 118, 0.13) 0 90px, transparent 130px),
+    radial-gradient(circle at 88% 12%, rgba(0, 191, 165, 0.12) 0 120px, transparent 170px),
+    radial-gradient(circle at 70% 85%, rgba(37, 211, 102, 0.08) 0 100px, transparent 150px);
+}
+
+input, select, textarea {
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .floaty-slow, .marquee-track, .grad-text, .glow-pulse,
+  .pop-in, .fade-in, .slide-in-right {
+    animation: none;
+  }
+  .reveal {
+    transform: none;
+    transition: none;
+  }
+  html { scroll-behavior: auto; }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.75rem;
+  }
+}
+
+/* Phone display bilkul clear: iOS par input zoom na ho, text na kate */
+@media (max-width: 640px) {
+  input, select, textarea {
+    font-size: 16px;
+  }
+  .tile:hover {
+    transform: none;
+  }
+}
+
+/* Mobile fit: nothing may push the page wider than the phone screen */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: clip;
+}
+.grid > *, .flex > * {
+  min-width: 0;
+}
+input, select, textarea, button {
+  max-width: 100%;
+}
+@media (max-width: 640px) {
+  .tile { border-radius: 1.25rem; }
+  h1, h2, h3, p, span, a, li, label {
+    overflow-wrap: break-word;
+  }
+}
+
+/* AYAN luxury identity: royal violet + gold, each section its own premium backdrop */
+.owner-arch{background:radial-gradient(ellipse at 50% 0%,rgba(245,196,81,.35),transparent 55%),radial-gradient(ellipse at 50% 110%,rgba(0,230,118,.30),transparent 60%),linear-gradient(160deg,#2a1650,#12082b 55%,#07130d)}
+.owner-arch::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.14) 48%,transparent 62%);background-size:250% 100%;animation:shine 4.5s ease-in-out infinite;pointer-events:none}
+.owner-glow{filter:drop-shadow(0 18px 28px rgba(0,0,0,.65)) drop-shadow(0 0 22px rgba(245,196,81,.35));animation:ownerFloat 5s ease-in-out infinite}
+@keyframes ownerFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shine{0%{background-position:120% 0}100%{background-position:-120% 0}}
+.lux-categories{background:radial-gradient(ellipse at 15% 0%,rgba(192,132,252,.14),transparent 50%)}
+.lux-market{background:radial-gradient(ellipse at 85% 0%,rgba(245,196,81,.16),transparent 55%),linear-gradient(180deg,rgba(42,22,80,.35),transparent)}
+.lux-promo{background:radial-gradient(ellipse at 10% 100%,rgba(0,230,118,.14),transparent 55%)}
+.lux-services{background:radial-gradient(ellipse at 90% 20%,rgba(124,58,237,.22),transparent 55%),linear-gradient(180deg,rgba(23,16,46,.6),transparent)}
+.lux-sell{background:radial-gradient(ellipse at 50% 0%,rgba(245,196,81,.13),transparent 55%)}
+.lux-deals{background:repeating-linear-gradient(45deg,rgba(245,196,81,.035) 0 14px,transparent 14px 28px),radial-gradient(ellipse at 20% 0%,rgba(0,191,165,.14),transparent 55%)}
+.lux-blog{background:radial-gradient(ellipse at 80% 100%,rgba(192,132,252,.15),transparent 55%)}
+.lux-safety{background:radial-gradient(ellipse at 50% 0%,rgba(0,230,118,.16),transparent 60%)}
+.lux-channel{background:radial-gradient(ellipse at 50% 50%,rgba(37,211,102,.14),transparent 65%)}
+.lux-faq{background:radial-gradient(ellipse at 50% 100%,rgba(245,196,81,.12),transparent 60%)}
+@media (prefers-reduced-motion: reduce){.owner-glow,.owner-arch::after{animation:none}}
