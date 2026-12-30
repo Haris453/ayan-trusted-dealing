@@ -37,6 +37,7 @@ import {
   Users,
   X,
   Zap,
+  Palette,
 } from "lucide-react";
 import { actionFields } from "./fields";
 import type { Actions } from "./types";
@@ -92,11 +93,11 @@ const inputCls =
   "w-full rounded-xl border border-[var(--border)] bg-white px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--dim)]/70 outline-none transition focus:border-emerald-500/70 focus:ring-2 focus:ring-emerald-500/20";
 const labelCls = "mb-1.5 block text-[11px] font-bold tracking-[0.08em] text-[var(--dim)] uppercase";
 const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 px-5 py-2.5 font-display text-sm font-bold text-white transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "btn-shine inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 px-5 py-2.5 font-display text-sm font-bold text-white shadow-[0_10px_24px_-8px_rgba(0,180,90,0.55)] transition hover:brightness-110 hover:-translate-y-0.5 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 const btnGhost =
   "inline-flex items-center justify-center gap-2 rounded-full border border-emerald-500/30 bg-slate-50 px-5 py-2.5 font-display text-sm font-semibold text-[var(--text)] transition hover:border-emerald-500/60 hover:bg-emerald-500/10 active:scale-[0.98] disabled:opacity-50";
 const cardCls =
-  "tile rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 shadow-[0_8px_30px_rgba(15,23,42,0.08)]";
+  "tile overflow-hidden rounded-[1.6rem] border border-[var(--border)] bg-white";
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -187,9 +188,10 @@ function SectionHeading({ kicker, title, sub }: { kicker: string; title: string;
   return (
     <div className="reveal mb-8 text-center">
       <p className="sticker font-display inline-block text-[11px] font-extrabold tracking-[0.25em] uppercase">{kicker}</p>
-      <h2 className="font-display mt-2 text-3xl font-extrabold sm:text-4xl">
-        <span className="grad-text">{title}</span>
+      <h2 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-[2.6rem] sm:leading-[1.1]">
+        {title}
       </h2>
+      <span className="mx-auto mt-3 block h-1.5 w-20 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-400" aria-hidden="true" />
       {sub && <p className="mx-auto mt-3 max-w-2xl text-sm text-[var(--dim)]">{sub}</p>}
     </div>
   );
@@ -323,6 +325,53 @@ const FAQS = [
 
 type View = "home" | "dashboard" | "policy";
 type AdminTab = "overview" | "popup" | "listings" | "orders" | "sell" | "blog" | "gallery" | "users";
+
+
+const THEMES = [
+  { id: "neon", label: "White / Neon", dot: "linear-gradient(135deg,#ffffff 40%,#00e676 41%,#00b8d4)" },
+  { id: "dark", label: "Dark", dot: "linear-gradient(135deg,#0a0f14 55%,#00e676)" },
+  { id: "light", label: "Light", dot: "linear-gradient(135deg,#ffffff 55%,#2563eb)" },
+  { id: "violet", label: "Violet / Gold Luxury", dot: "linear-gradient(135deg,#2a1550 55%,#e8c15a)" },
+  { id: "orange", label: "Orange", dot: "linear-gradient(135deg,#fff4e8 40%,#f97316 41%,#ef4444)" },
+  { id: "emerald", label: "Emerald", dot: "linear-gradient(135deg,#e9f9f0 40%,#059669 41%,#0d9488)" },
+] as const;
+
+function ThemeSwitcher() {
+  const [open, setOpen] = useState(false);
+  const [theme, setTheme] = useState<string>(() => {
+    try { return localStorage.getItem("ayan-theme") ?? "neon"; } catch { return "neon"; }
+  });
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+  }, [theme]);
+  const pick = (id: string) => {
+    document.documentElement.classList.add("theme-anim");
+    setTheme(id);
+    try { localStorage.setItem("ayan-theme", id); } catch { /* ignore */ }
+    window.setTimeout(() => document.documentElement.classList.remove("theme-anim"), 650);
+    setOpen(false);
+  };
+  return (
+    <>
+      {open && (
+        <div className="theme-panel pop-in" role="dialog" aria-label="Choose a design theme">
+          <p className="font-display mb-2 px-1 text-sm font-extrabold">Choose Your Design</p>
+          {THEMES.map((t) => (
+            <button key={t.id} type="button" className={`theme-swatch ${theme === t.id ? "active" : ""}`} onClick={() => pick(t.id)} aria-pressed={theme === t.id}>
+              <span className="theme-dot" style={{ background: t.dot }} aria-hidden="true" />
+              <span className="text-sm font-bold">{t.label}</span>
+              {theme === t.id && <Check className="ml-auto h-4 w-4" />}
+            </button>
+          ))}
+          <p className="mt-2 px-1 text-[11px] text-[var(--dim)]">Your choice is saved on this device.</p>
+        </div>
+      )}
+      <button type="button" className="theme-fab" onClick={() => setOpen((v) => !v)} aria-label="Change website design theme" aria-expanded={open}>
+        <Palette className="h-6 w-6" />
+      </button>
+    </>
+  );
+}
 
 export function App() {
   const qc = useQueryClient();
@@ -686,6 +735,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
+      <ThemeSwitcher />
       {/* ---------- Header ---------- */}
       <header className="pt-safe sticky top-2 z-40 px-2 sm:top-3 sm:px-4">
         <div className="pill-header mx-auto flex max-w-7xl items-center gap-3 rounded-full px-3 py-2 sm:px-4">
@@ -793,10 +843,11 @@ export function App() {
                 <p className="inline-flex items-center gap-2 rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-emerald-600">
                   <Sparkles className="h-3.5 w-3.5" /> Pakistan’s trusted WhatsApp channel marketplace
                 </p>
-                <h1 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
-                  <span className="outline-text">WhatsApp Channels</span>
+                <h1 className="font-display mt-5 text-[2.6rem] leading-[1.04] font-extrabold tracking-tight sm:text-6xl lg:text-7xl">
+                  <span className="text-slate-900">WhatsApp Channels</span>
                   <br />
-                  <span className="grad-text">Buy, Sell &amp; Promote</span>
+                  <span className="marker text-slate-900">Buy, Sell</span>{" "}
+                  <span className="grad-text">&amp; Promote</span>
                 </h1>
                 <p className="mx-auto mt-5 max-w-2xl text-base text-[var(--dim)] sm:text-lg">
                   Buy ready-made channels, sell your channel at a fair price, and grow your followers
@@ -820,7 +871,7 @@ export function App() {
                   ].map((chip) => (
                     <span
                       key={chip}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[var(--dim)]"
+                      className="stat-pill inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold text-slate-700"
                     >
                       <BadgeCheck className="h-3.5 w-3.5 text-emerald-600" /> {chip}
                     </span>
@@ -831,21 +882,25 @@ export function App() {
                 <p className="ayan-backdrop font-display" aria-hidden="true">AYAN</p>
                 <div className="relative z-10 flex flex-col items-center">
                   <div className="floaty-slow">
-                    <CircleLogo size={180} />
+                    <CircleLogo size={205} />
                   </div>
                   <p className="font-display mt-12 text-center text-base font-extrabold tracking-[0.35em] text-cyan-700 uppercase drop-shadow sm:text-lg">Ayan Trusted Dealing</p>
-                  <p className="mt-2 text-center text-sm font-semibold text-emerald-600">Trusted WhatsApp Channel Dealing</p>
+                  <p className="mt-2 px-24 text-center text-sm font-semibold text-emerald-600 sm:px-28">Trusted WhatsApp Channel Dealing</p>
                 </div>
-                <div className="floaty absolute top-2 left-2 z-20 hidden sm:block rounded-2xl border border-emerald-500/40 bg-white px-4 py-2.5 shadow-xl">
+                <div className="floaty float-card absolute top-3 left-3 z-20 px-3.5 py-2.5 text-left sm:top-5 sm:left-5">
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Promotion</p>
                   <p className="font-display text-sm font-extrabold text-emerald-600">Grow Your Followers</p>
                 </div>
                 <div
-                  className="floaty absolute top-2 right-2 z-20 hidden sm:block rounded-2xl border border-cyan-500/40 bg-white px-4 py-2.5 shadow-xl"
+                  className="floaty float-card absolute top-3 right-3 z-20 hidden px-3.5 py-2.5 text-left sm:top-5 sm:right-5 sm:block"
                   style={{ animationDelay: "1.2s" }}
                 >
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Contact</p>
                   <p className="font-display text-sm font-extrabold text-[var(--gold)]">{CONTACT_EMAIL}</p>
+                </div>
+                <div className="floaty float-card absolute bottom-4 left-3 z-20 px-3.5 py-2.5 text-left sm:left-5" style={{ animationDelay: "2s" }}>
+                  <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Safe Dealing</p>
+                  <p className="font-display text-sm font-extrabold text-emerald-600">No OTP, Ever</p>
                 </div>
               </div>
             </div>
