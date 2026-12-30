@@ -328,7 +328,7 @@ type AdminTab = "overview" | "popup" | "listings" | "orders" | "sell" | "blog" |
 
 
 const THEMES = [
-  { id: "neon", label: "White / Neon", dot: "linear-gradient(135deg,#ffffff 40%,#00e676 41%,#00b8d4)" },
+  { id: "royal", label: "Royal Luxury", dot: "linear-gradient(135deg,#160a2e 45%,#e8c15a 46%,#f43f8e)" },
   { id: "dark", label: "Dark", dot: "linear-gradient(135deg,#0a0f14 55%,#00e676)" },
   { id: "light", label: "Light", dot: "linear-gradient(135deg,#ffffff 55%,#2563eb)" },
   { id: "violet", label: "Violet / Gold Luxury", dot: "linear-gradient(135deg,#2a1550 55%,#e8c15a)" },
@@ -339,7 +339,7 @@ const THEMES = [
 function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<string>(() => {
-    try { return localStorage.getItem("ayan-theme") ?? "neon"; } catch { return "neon"; }
+    try { const t = localStorage.getItem("ayan-theme"); return !t || t === "neon" ? "royal" : t; } catch { return "royal"; }
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
