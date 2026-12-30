@@ -166,6 +166,24 @@ function ImageUploadField({
   );
 }
 
+
+/* Circle picture logo: half-crop (upper body/face) inside the circle,
+   rotating gold ring, glow pulse and orbiting sparkles outside it. */
+function CircleLogo({ size = 44, className = "" }: { size?: number; className?: string }) {
+  return (
+    <span
+      className={`circle-logo ${className}`}
+      style={{ width: size, height: size, ["--spark-r" as string]: `${size / 2 + 9}px` }}
+      aria-hidden="true"
+    >
+      <img src={logoImg} alt="" />
+      <span className="spark" />
+      <span className="spark s2" />
+      <span className="spark s3" />
+    </span>
+  );
+}
+
 function SectionHeading({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <div className="reveal mb-8 text-center">
@@ -565,11 +583,7 @@ export function App() {
       <div className="bubbles min-h-screen bg-[var(--bg)] text-[var(--text)]">
         <header className="pt-safe sticky top-2 z-40 px-2 sm:top-3 sm:px-4">
           <div className="pill-header mx-auto flex max-w-7xl items-center gap-3 rounded-full px-3 py-2 sm:px-4">
-            <img
-              src={logoImg}
-              alt="AYAN TRUSTED DEALING owner"
-              className="h-11 w-11 shrink-0 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_3px_rgba(245,196,81,.25),0_0_22px_rgba(245,196,81,.55)]"
-            />
+            <CircleLogo size={44} />
             <span className="font-display min-w-0 flex-1 text-sm font-extrabold sm:text-base">
               AYAN <span className="grad-text">Admin Panel</span>
             </span>
@@ -589,11 +603,7 @@ export function App() {
         ) : !user ? (
           <main className="mx-auto max-w-md px-4 py-14">
             <div className={`${cardCls} pop-in p-6 text-center sm:p-8`}>
-              <img
-                src={logoImg}
-                alt="AYAN TRUSTED DEALING owner"
-                className="mx-auto h-24 w-24 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_4px_rgba(245,196,81,.25),0_0_34px_rgba(245,196,81,.6)]"
-              />
+              <CircleLogo size={96} className="mx-auto" />
               <h1 className="font-display mt-5 text-2xl font-extrabold">
                 Admin <span className="grad-text">Sign In</span>
               </h1>
@@ -689,11 +699,7 @@ export function App() {
             }}
             aria-label="AYAN TRUSTED DEALING — home"
           >
-            <img
-              src={logoImg}
-              alt="AYAN TRUSTED DEALING owner"
-              className="h-11 w-11 shrink-0 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_3px_rgba(245,196,81,.25),0_0_22px_rgba(245,196,81,.55)]"
-            />
+            <CircleLogo size={44} />
             <span className="min-w-0">
               <span className="font-display block text-[13px] leading-tight font-extrabold break-words sm:text-base">
                 AYAN <span className="grad-text">TRUSTED</span> DEALING
@@ -822,7 +828,7 @@ export function App() {
                   ))}
                 </div>
               </div>
-              <div className="relative mx-auto mt-12 w-full max-w-sm sm:max-w-md">
+              <div className="relative mx-auto mt-12 mb-12 w-full max-w-sm sm:max-w-md">
                 <div className="owner-arch relative overflow-hidden rounded-t-[10rem] rounded-b-[2rem] border-2 border-amber-300/60 shadow-[0_30px_80px_rgba(0,0,0,0.7),0_0_80px_rgba(217,70,239,0.35)]">
                   <img
                     src={ownerImg}
@@ -831,12 +837,15 @@ export function App() {
                   />
                   <p className="font-display absolute right-0 bottom-16 left-0 text-center text-sm font-extrabold tracking-[0.3em] text-amber-200 uppercase drop-shadow">Ayan Trusted Dealing</p>
                 </div>
+                <div className="absolute -bottom-10 left-1/2 z-10 -translate-x-1/2">
+                  <CircleLogo size={84} />
+                </div>
                 <div className="floaty absolute -top-3 -left-2 rounded-2xl border border-fuchsia-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-left-6">
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Promotion</p>
                   <p className="font-display text-sm font-extrabold text-fuchsia-300">Grow Your Followers</p>
                 </div>
                 <div
-                  className="floaty absolute -right-2 -bottom-3 rounded-2xl border border-amber-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-right-4"
+                  className="floaty absolute -right-2 bottom-24 rounded-2xl border border-amber-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-right-4"
                   style={{ animationDelay: "1.2s" }}
                 >
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Contact</p>
@@ -1280,7 +1289,7 @@ export function App() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <img src={logoImg} alt="AYAN TRUSTED DEALING owner" className="h-11 w-11 rounded-full border-2 border-amber-300 object-cover" />
+              <CircleLogo size={52} />
               <p className="font-display text-lg font-extrabold">
                 AYAN <span className="grad-text">TRUSTED</span> DEALING
               </p>

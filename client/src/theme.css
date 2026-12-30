@@ -254,3 +254,19 @@ body{background:radial-gradient(ellipse at 20% -10%,rgba(217,70,239,.22),transpa
 @media (prefers-reduced-motion: reduce){.ticker-tilt,.owner-glow{animation:none}}
 .font-display{font-family:"Unbounded","Sora",system-ui,sans-serif;letter-spacing:-.01em}
 h1.font-display,h2.font-display{line-height:1.15}
+
+/* Circle picture logo: half-crop inside, animated rings/sparkles outside */
+.circle-logo{position:relative;display:inline-flex;flex:none;align-items:center;justify-content:center;border-radius:9999px;isolation:isolate}
+.circle-logo::before{content:"";position:absolute;inset:-5px;border-radius:9999px;background:conic-gradient(from 0deg,transparent 0 18%,#f5c451 28%,#fff3c4 36%,transparent 48%,#e879f9 62%,transparent 78%,#f5c451 92%,transparent);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:circleRingSpin 5s linear infinite;z-index:2;pointer-events:none}
+.circle-logo::after{content:"";position:absolute;inset:-9px;border-radius:9999px;border:1px dashed rgba(245,196,81,.55);animation:circleRingSpinRev 11s linear infinite,circleGlowPulse 2.6s ease-in-out infinite;z-index:1;pointer-events:none}
+.circle-logo>img{position:relative;z-index:0;width:100%;height:100%;border-radius:9999px;border:2px solid #fcd34d;object-fit:cover;object-position:50% 8%;transform:scale(1.45) translateY(9%);clip-path:circle(50% at 50% 50%);box-shadow:0 0 22px rgba(245,196,81,.55)}
+.circle-logo .spark{position:absolute;z-index:3;width:5px;height:5px;border-radius:9999px;background:#fff3c4;box-shadow:0 0 10px 3px rgba(245,196,81,.9);animation:sparkOrbit 4.5s linear infinite;pointer-events:none}
+.circle-logo .spark.s2{background:#f0abfc;box-shadow:0 0 10px 3px rgba(232,121,249,.9);animation-duration:6s;animation-delay:-2s}
+.circle-logo .spark.s3{animation-duration:7.5s;animation-delay:-4s}
+@keyframes circleRingSpin{to{transform:rotate(360deg)}}
+@keyframes circleRingSpinRev{to{transform:rotate(-360deg)}}
+@keyframes circleGlowPulse{0%,100%{box-shadow:0 0 0 0 rgba(245,196,81,.35),0 0 18px rgba(217,70,239,.35)}50%{box-shadow:0 0 0 6px rgba(245,196,81,0),0 0 34px rgba(245,196,81,.65)}}
+@keyframes sparkOrbit{from{transform:rotate(0deg) translateX(var(--spark-r,30px)) rotate(0deg)}to{transform:rotate(360deg) translateX(var(--spark-r,30px)) rotate(-360deg)}}
+/* spark orbit radius scales with logo via container: use fixed offsets per size instead */
+.circle-logo .spark{top:50%;left:50%;margin:-2.5px}
+@media (prefers-reduced-motion: reduce){.circle-logo::before,.circle-logo::after,.circle-logo .spark{animation:none}}
