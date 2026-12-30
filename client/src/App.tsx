@@ -247,25 +247,22 @@ function ListingCard({
   const meta = CATEGORY_META[listing.category];
   return (
     <article className={`${cardCls} reveal flex flex-col overflow-hidden`}>
-      <div className={`relative bg-gradient-to-br ${meta.grad} flex h-32 items-end justify-between overflow-hidden p-4`}>
+      <div className={`card-top relative bg-gradient-to-br ${meta.grad} flex h-40 items-center justify-center overflow-hidden p-4`}>
         {listing.imageUrl && (
           <img src={listing.imageUrl} alt={listing.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         )}
-        <div className="floaty relative flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-500/30 bg-emerald-50 text-emerald-600 shadow-[0_8px_24px_rgba(0,200,83,0.18)]">
-          {meta.icon}
-        </div>
-        <div className="relative flex flex-col items-end gap-1.5">
-          {listing.badge && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-[var(--gold)] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
-              <Star className="h-3 w-3" /> {listing.badge}
-            </span>
-          )}
-          {listing.isSample && (
-            <span className="rounded-full border border-white/25 bg-black/50 px-2.5 py-0.5 text-[11px] font-bold text-white/85">
-              Sample
-            </span>
-          )}
-        </div>
+        {listing.isSample && <span className="sample-sticker">SAMPLE</span>}
+        {listing.badge && (
+          <span className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-[var(--gold)] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
+            <Star className="h-3 w-3" /> {listing.badge}
+          </span>
+        )}
+        {!listing.imageUrl && (
+          <div className="wa-icon floaty relative flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded-[1.4rem] border border-emerald-500/30 bg-emerald-50 text-emerald-600 shadow-[0_8px_24px_rgba(0,200,83,0.18)]">
+            {meta.icon}
+          </div>
+        )}
+        <span className="cat-pill">{listing.category === "whatsapp-services" ? "Services" : meta.label}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-[11px] font-bold tracking-widest text-emerald-600 uppercase">{meta.label}</p>
@@ -328,7 +325,7 @@ type AdminTab = "overview" | "popup" | "listings" | "orders" | "sell" | "blog" |
 
 
 const THEMES = [
-  { id: "royal", label: "Royal Luxury", dot: "linear-gradient(135deg,#160a2e 45%,#e8c15a 46%,#f43f8e)" },
+  { id: "candy", label: "Candy Pop", dot: "linear-gradient(135deg,#fffdf5 35%,#00c853 36%,#ffc531)" },
   { id: "dark", label: "Dark", dot: "linear-gradient(135deg,#0a0f14 55%,#00e676)" },
   { id: "light", label: "Light", dot: "linear-gradient(135deg,#ffffff 55%,#2563eb)" },
   { id: "violet", label: "Violet / Gold Luxury", dot: "linear-gradient(135deg,#2a1550 55%,#e8c15a)" },
@@ -339,7 +336,7 @@ const THEMES = [
 function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
   const [theme, setTheme] = useState<string>(() => {
-    try { const t = localStorage.getItem("ayan-theme"); return !t || t === "neon" ? "royal" : t; } catch { return "royal"; }
+    try { const t = localStorage.getItem("ayan-theme"); return !t || t === "neon" || t === "royal" ? "candy" : t; } catch { return "candy"; }
   });
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -750,11 +747,11 @@ export function App() {
           >
             <CircleLogo size={44} />
             <span className="min-w-0">
-              <span className="font-display block text-[13px] leading-tight font-extrabold break-words sm:text-base">
-                AYAN <span className="grad-text">TRUSTED</span> DEALING
+              <span className="brand-name font-display block text-[13px] leading-tight font-extrabold break-words sm:text-base">
+                AYAN <span className="trusted-hl">TRUSTED</span> DEALING
               </span>
-              <span className="hidden text-[11px] tracking-widest text-[var(--dim)] uppercase sm:block">
-                Buy • Sell • Promote
+              <span className="hidden text-[11px] tracking-[0.18em] text-[var(--dim)] uppercase sm:block">
+                WhatsApp Marketplace
               </span>
             </span>
           </button>
@@ -764,15 +761,15 @@ export function App() {
               ["Marketplace", () => scrollToId("marketplace")],
               ["Promotion", () => scrollToId("promotion")],
               ["Services", () => scrollToId("services")],
-              ["Deals", () => scrollToId("deals")],
+              ["Sell Channel", () => scrollToId("sell")],
+              ["Deal Gallery", () => scrollToId("deals")],
               ["Blog", () => scrollToId("blog")],
-              ["FAQ", () => scrollToId("faq")],
             ].map(([label, fn]) => (
               <button
                 key={label as string}
                 type="button"
                 onClick={fn as () => void}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--dim)] transition hover:bg-emerald-500/10 hover:text-emerald-600"
+                className="nav-link rounded-lg px-3 py-2 text-sm font-semibold text-[var(--dim)] transition hover:bg-emerald-500/10 hover:text-emerald-600"
               >
                 {label as string}
               </button>
@@ -782,7 +779,7 @@ export function App() {
           <div className="ml-auto flex items-center gap-2 lg:ml-4">
             <button
               type="button"
-              className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-slate-50 transition hover:border-emerald-500/60"
+              className="cart-btn relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-slate-50 transition hover:border-emerald-500/60"
               onClick={() => setCartOpen(true)}
               aria-label={`Open cart, ${cartCount} items`}
             >
@@ -959,36 +956,24 @@ export function App() {
                 title="Channels & Services"
                 sub="Search, filter by category, and sort by price — then add to cart and place your order."
               />
-              <div className="reveal mb-6 flex flex-col gap-3">
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <label className="relative flex-1">
-                    <Search className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-[var(--dim)]" />
-                    <input
-                      className={`${inputCls} pl-10`}
-                      placeholder="Search channels and services…"
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      aria-label="Marketplace search"
-                    />
-                  </label>
-                  <select
-                    className={`${inputCls} sm:w-52`}
-                    value={sort}
-                    onChange={(e) => setSort(e.target.value as typeof sort)}
-                    aria-label="Sort by price"
-                  >
-                    <option value="new">Sort: Newest first</option>
-                    <option value="low">Price: Low to high</option>
-                    <option value="high">Price: High to low</option>
-                  </select>
-                </div>
-                <div className="flex flex-wrap gap-2" role="group" aria-label="Category filter">
+              <div className="reveal mb-8 flex flex-col gap-4">
+                <label className="relative block">
+                  <Search className="pointer-events-none absolute top-1/2 left-5 h-5 w-5 -translate-y-1/2 text-emerald-600" />
+                  <input
+                    className={`${inputCls} search-big pl-12`}
+                    placeholder="Search by name, niche or followers..."
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    aria-label="Marketplace search"
+                  />
+                </label>
+                <div className="flex flex-wrap items-center gap-2.5" role="group" aria-label="Category filter">
                   {(
                     [
-                      ["all", "All Categories"],
-                      ["channels", "Channels Buy & Sell"],
+                      ["all", "All Listings"],
+                      ["channels", "Channels"],
                       ["promotion", "Promotion"],
-                      ["whatsapp-services", "WhatsApp Services"],
+                      ["whatsapp-services", "Services"],
                     ] as Array<[Category | "all", string]>
                   ).map(([key, label]) => (
                     <button
@@ -996,15 +981,25 @@ export function App() {
                       type="button"
                       onClick={() => setCategory(key)}
                       aria-pressed={category === key}
-                      className={`rounded-full px-4 py-2 text-sm font-bold transition ${
+                      className={`filter-pill rounded-full px-5 py-2.5 text-sm font-bold transition ${
                         category === key
-                          ? "bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 text-white shadow-[0_8px_24px_rgba(0,200,83,0.30)]"
+                          ? "filter-pill-active bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 text-white shadow-[0_8px_24px_rgba(0,200,83,0.30)]"
                           : "border border-[var(--border)] bg-slate-50 text-[var(--dim)] hover:border-emerald-500/50 hover:text-emerald-600"
                       }`}
                     >
                       {label}
                     </button>
                   ))}
+                  <select
+                    className={`${inputCls} sort-pill sm:ml-auto sm:w-52`}
+                    value={sort}
+                    onChange={(e) => setSort(e.target.value as typeof sort)}
+                    aria-label="Sort listings"
+                  >
+                    <option value="new">Newest First</option>
+                    <option value="low">Price: Low to High</option>
+                    <option value="high">Price: High to Low</option>
+                  </select>
                 </div>
               </div>
 

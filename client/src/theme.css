@@ -743,3 +743,203 @@ h2.font-display { animation: luxFloat 9s ease-in-out infinite; }
   }
   .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ===== CANDY POP default — screenshot style =====
+   White/cream, pale mint, dark ink outlines, sticker hard shadows,
+   green + yellow accents, heavy floating animation. */
+[data-theme="candy"] {
+  color-scheme: light;
+  --bg: #fffdf5; --surface: #ffffff; --surface-2: #fdf6e3;
+  --text: #16233f; --dim: #4b5a73; --border: #16233f;
+  --accent: #00a651; --accent-2: #00b8a9; --gold: #d97706;
+  --ink: #16233f; --mint: #dff5e6; --cream: #fdf6e3; --sun: #ffc531;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+[data-theme="candy"] body {
+  background:
+    radial-gradient(ellipse 55% 40% at 92% 0%, rgba(0,200,83,.16), transparent 62%),
+    radial-gradient(ellipse 50% 38% at 4% 18%, rgba(255,197,49,.16), transparent 62%),
+    linear-gradient(180deg,#fffdf5,#f4fbf2 55%,#fffdf5);
+  background-attachment: fixed;
+}
+[data-theme="candy"] ::selection { background:#00c853; color:#fff; }
+
+/* Header: white pill, ink outline, sticker shadow */
+[data-theme="candy"] .pill-header {
+  background: rgba(255,255,255,.96);
+  border: 2.5px solid var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+[data-theme="candy"] .brand-name { color:#0b1220; letter-spacing:.01em; }
+[data-theme="candy"] .trusted-hl {
+  color:#009444;
+  background: linear-gradient(100deg, transparent 1%, rgba(255,197,49,.85) 5%, rgba(255,197,49,.85) 95%, transparent 99%);
+  background-repeat:no-repeat; background-size:100% 38%; background-position:0 92%;
+  padding:0 .1em; border-radius:.15em;
+}
+[data-theme="candy"] .nav-link { color:#33415c; font-weight:600; }
+[data-theme="candy"] .nav-link:hover { background:var(--mint); color:#007a3d; transform:translateY(-1px) rotate(-.5deg); }
+[data-theme="candy"] .cart-btn {
+  background:var(--cream); border:2px solid var(--ink); border-radius:.9rem;
+  box-shadow:3px 3px 0 var(--ink); color:var(--ink);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+[data-theme="candy"] .cart-btn:hover { transform:translate(-1px,-1px); box-shadow:4px 4px 0 var(--ink); }
+
+/* Buttons: green pill / cream pill, ink outline, hard shadow, shine */
+[data-theme="candy"] .btn-shine {
+  background: linear-gradient(92deg,#00c853,#00b8a9) !important;
+  color:#fff !important; border:2.5px solid var(--ink);
+  box-shadow:4px 4px 0 var(--ink) !important;
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+[data-theme="candy"] .btn-shine:hover { transform:translate(-2px,-2px); box-shadow:6px 6px 0 var(--ink) !important; }
+[data-theme="candy"] .btn-shine:active { transform:translate(2px,2px); box-shadow:1px 1px 0 var(--ink) !important; }
+
+/* Hero + sections: cream / pale mint with diagonal candy lines */
+[data-theme="candy"] .hero-lux {
+  background:
+    radial-gradient(ellipse 55% 48% at 88% 0%, rgba(0,200,83,.22), transparent 62%),
+    radial-gradient(ellipse 48% 42% at 6% 12%, rgba(255,197,49,.24), transparent 62%),
+    linear-gradient(180deg,#fffdf5,#eaf8ee 78%);
+}
+[data-theme="candy"] .hero-lux::before {
+  background-image: radial-gradient(rgba(22,35,63,.14) 1.3px, transparent 1.3px);
+  background-size:26px 26px; animation: luxDrift 16s linear infinite;
+}
+[data-theme="candy"] .lux-market, [data-theme="candy"] .lux-deals, [data-theme="candy"] .lux-faq {
+  background:
+    repeating-linear-gradient(115deg, transparent 0 90px, rgba(0,166,81,.05) 90px 92px),
+    radial-gradient(ellipse 60% 45% at 100% 0%, rgba(0,200,83,.20), transparent 62%),
+    linear-gradient(180deg,#f2fbf0,#fffdf5);
+  border-color: rgba(22,35,63,.18) !important;
+}
+[data-theme="candy"] .lux-promo, [data-theme="candy"] .lux-safety {
+  background:
+    radial-gradient(ellipse 50% 42% at 0% 0%, rgba(255,197,49,.22), transparent 62%),
+    linear-gradient(180deg,#fdf6e3,#fffdf5);
+}
+[data-theme="candy"] .lux-services, [data-theme="candy"] .lux-channel {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 0%, rgba(0,200,83,.18), transparent 65%),
+    linear-gradient(180deg,#eaf8ee,#fffdf5);
+  border-color: rgba(22,35,63,.18) !important;
+}
+[data-theme="candy"] .lux-categories, [data-theme="candy"] .lux-sell, [data-theme="candy"] .lux-blog { background:transparent; }
+
+[data-theme="candy"] .grad-text { background:linear-gradient(92deg,#009444,#00c853 55%,#00b8a9); -webkit-background-clip:text; background-clip:text; }
+[data-theme="candy"] .marker {
+  background:linear-gradient(100deg, transparent 1%, rgba(0,230,118,.55) 4%, rgba(0,230,118,.55) 96%, transparent 99%);
+  background-repeat:no-repeat; background-size:100% 44%; background-position:0 90%; color:#0b1220;
+}
+[data-theme="candy"] .sticker {
+  background:var(--sun); color:var(--ink); border:2px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+}
+[data-theme="candy"] .ticker-tilt {
+  background:linear-gradient(92deg,#007a3d,#00a651 50%,#00857a);
+  border-block:2.5px solid var(--ink);
+  box-shadow:0 8px 0 rgba(22,35,63,.9);
+}
+[data-theme="candy"] .ticker-tilt .marquee-track span { color:#eafff1 !important; }
+[data-theme="candy"] .ayan-stage {
+  background:
+    radial-gradient(ellipse at 50% -10%, rgba(0,230,118,.28), transparent 58%),
+    radial-gradient(ellipse at 92% 105%, rgba(255,197,49,.30), transparent 58%),
+    linear-gradient(165deg,#ffffff,#eaf8ee);
+  border:2.5px solid var(--ink);
+  box-shadow:10px 10px 0 var(--ink);
+}
+[data-theme="candy"] .ayan-backdrop { -webkit-text-stroke:2px rgba(0,148,68,.35); }
+[data-theme="candy"] .float-card, [data-theme="candy"] .stat-pill {
+  background:#fff; color:var(--ink); border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);
+}
+
+/* Search + filters + sort: screenshot style */
+[data-theme="candy"] input, [data-theme="candy"] select, [data-theme="candy"] textarea {
+  background:#fff !important; color:var(--ink) !important;
+  border:2px solid var(--ink) !important; border-radius:1rem;
+  box-shadow:3px 3px 0 rgba(22,35,63,.9);
+}
+[data-theme="candy"] input:focus, [data-theme="candy"] select:focus, [data-theme="candy"] textarea:focus {
+  box-shadow:5px 5px 0 #00a651; border-color:var(--ink) !important;
+}
+[data-theme="candy"] .search-big {
+  border:2.5px solid var(--ink) !important; border-radius:1.4rem;
+  padding-block:1.05rem; font-size:1rem;
+  box-shadow:7px 7px 0 var(--ink);
+}
+[data-theme="candy"] .filter-pill {
+  background:var(--cream); color:#33415c; border:2px solid rgba(22,35,63,.28);
+  transition:transform .2s ease, box-shadow .2s ease, background .2s ease;
+}
+[data-theme="candy"] .filter-pill:hover { transform:translateY(-2px) rotate(-.6deg); border-color:var(--ink); box-shadow:3px 3px 0 var(--ink); }
+[data-theme="candy"] .filter-pill-active {
+  background:linear-gradient(92deg,#00a651,#00b8a9) !important; color:#fff !important;
+  border:2.5px solid var(--ink); box-shadow:4px 4px 0 var(--ink) !important;
+  animation: luxBob 4.5s ease-in-out infinite;
+}
+[data-theme="candy"] .sort-pill {
+  border:2.5px solid var(--ink) !important; border-radius:9999px;
+  box-shadow:4px 4px 0 var(--ink); font-weight:700; padding-inline:1.1rem;
+}
+
+/* Cards: white, ink outline, sticker shadow, mint dotted top */
+[data-theme="candy"] .tile {
+  background:#fff; border:2.5px solid var(--ink); border-radius:1.6rem;
+  box-shadow:8px 8px 0 var(--ink);
+}
+[data-theme="candy"] .tile::before { background:linear-gradient(90deg,#00e676,#ffc531,#00b8a9); height:5px; }
+[data-theme="candy"] .tile:hover {
+  border-color:var(--ink);
+  box-shadow:12px 12px 0 var(--ink);
+}
+[data-theme="candy"] .card-top {
+  background:
+    radial-gradient(rgba(22,35,63,.16) 1.4px, transparent 1.4px),
+    linear-gradient(160deg,#d8f3e2,#eefaf0 55%,#fdf6e3) !important;
+  background-size:22px 22px, 100% 100% !important;
+  border-bottom:2.5px solid var(--ink);
+}
+[data-theme="candy"] .card-top::after {
+  content:""; position:absolute; inset:auto 0 0 0; height:44%; pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(22,35,63,.28));
+}
+[data-theme="candy"] .wa-icon {
+  background:#fff !important; color:#009444 !important;
+  border:2.5px solid var(--ink) !important; border-radius:1.4rem;
+  box-shadow:5px 5px 0 var(--ink) !important; z-index:1;
+}
+[data-theme="candy"] .wa-icon svg { width:2.4rem; height:2.4rem; }
+.sample-sticker {
+  position:absolute; top:.8rem; left:.8rem; z-index:2;
+  background:#fff; color:#b45309; border:2px solid var(--ink,#16233f);
+  border-radius:9999px; padding:.28rem .8rem;
+  font-size:.68rem; font-weight:800; letter-spacing:.14em;
+  box-shadow:3px 3px 0 var(--ink,#16233f); transform:rotate(-3deg);
+  animation: luxBob 4.2s ease-in-out infinite;
+}
+.cat-pill {
+  position:absolute; right:.8rem; bottom:.8rem; z-index:2;
+  background:#fff; color:#007a3d; border:2px solid var(--ink,#16233f);
+  border-radius:9999px; padding:.3rem .85rem;
+  font-size:.75rem; font-weight:700;
+  box-shadow:3px 3px 0 var(--ink,#16233f);
+}
+[data-theme="candy"] .theme-fab {
+  background:linear-gradient(135deg,#ffc531,#ff8a00); color:var(--ink);
+  border:2.5px solid var(--ink); box-shadow:5px 5px 0 var(--ink);
+}
+[data-theme="candy"] .theme-panel { border:2.5px solid var(--ink); box-shadow:8px 8px 0 var(--ink); }
+[data-theme="candy"] .circle-logo::before {
+  background:conic-gradient(from 0deg, transparent 0 18%, #00c853 32%, #ffc531 42%, transparent 54%, #00b8a9 68%, transparent 84%, #00c853 95%, transparent);
+}
+[data-theme="candy"] .circle-logo::after { border-color:rgba(22,35,63,.45); }
+[data-theme="candy"] .circle-logo > img {
+  border-color:#fff;
+  box-shadow:0 0 0 2.5px var(--ink), 5px 5px 0 var(--ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sample-sticker, [data-theme="candy"] .filter-pill-active, [data-theme="candy"] .hero-lux::before { animation:none !important; }
+}
