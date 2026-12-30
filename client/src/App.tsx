@@ -71,17 +71,17 @@ const CATEGORY_META: Record<Category, { label: string; icon: ReactNode; grad: st
   channels: {
     label: "Channels Buy & Sell",
     icon: <ShoppingBag className="h-6 w-6" />,
-    grad: "from-emerald-500/35 via-teal-500/15 to-transparent",
+    grad: "from-fuchsia-500/35 via-violet-500/15 to-transparent",
   },
   promotion: {
     label: "Promotion",
     icon: <Megaphone className="h-6 w-6" />,
-    grad: "from-amber-400/30 via-emerald-500/15 to-transparent",
+    grad: "from-amber-400/30 via-fuchsia-500/15 to-transparent",
   },
   "whatsapp-services": {
     label: "WhatsApp Services",
     icon: <MessageCircle className="h-6 w-6" />,
-    grad: "from-green-400/30 via-emerald-600/15 to-transparent",
+    grad: "from-green-400/30 via-fuchsia-600/15 to-transparent",
   },
 };
 
@@ -90,12 +90,12 @@ const fmtDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 
 const inputCls =
-  "w-full rounded-xl border border-[var(--border)] bg-black/40 px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--dim)]/70 outline-none transition focus:border-emerald-400/70 focus:ring-2 focus:ring-emerald-400/20";
+  "w-full rounded-xl border border-[var(--border)] bg-black/40 px-3.5 py-2.5 text-sm text-[var(--text)] placeholder:text-[var(--dim)]/70 outline-none transition focus:border-fuchsia-400/70 focus:ring-2 focus:ring-fuchsia-400/20";
 const labelCls = "mb-1.5 block text-[11px] font-bold tracking-[0.08em] text-[var(--dim)] uppercase";
 const btnPrimary =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 px-5 py-2.5 font-display text-sm font-bold text-[#03130a] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-400 px-5 py-2.5 font-display text-sm font-bold text-[#2a0a3a] transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50";
 const btnGhost =
-  "inline-flex items-center justify-center gap-2 rounded-xl border border-[var(--border)] bg-white/[0.03] px-5 py-2.5 font-display text-sm font-semibold text-[var(--text)] transition hover:border-emerald-400/60 hover:bg-emerald-400/10 active:scale-[0.98] disabled:opacity-50";
+  "inline-flex items-center justify-center gap-2 rounded-full border border-fuchsia-300/30 bg-white/[0.04] px-5 py-2.5 font-display text-sm font-semibold text-[var(--text)] transition hover:border-fuchsia-400/60 hover:bg-fuchsia-400/10 active:scale-[0.98] disabled:opacity-50";
 const cardCls =
   "tile rounded-3xl border border-[var(--border)] bg-[var(--surface)]/90 shadow-[0_10px_40px_rgba(0,0,0,0.45)]";
 
@@ -169,7 +169,7 @@ function ImageUploadField({
 function SectionHeading({ kicker, title, sub }: { kicker: string; title: string; sub?: string }) {
   return (
     <div className="reveal mb-8 text-center">
-      <p className="font-display text-xs font-bold tracking-[0.25em] text-emerald-300 uppercase">{kicker}</p>
+      <p className="sticker font-display inline-block text-[11px] font-extrabold tracking-[0.25em] uppercase">{kicker}</p>
       <h2 className="font-display mt-2 text-3xl font-extrabold sm:text-4xl">
         <span className="grad-text">{title}</span>
       </h2>
@@ -182,11 +182,11 @@ function StatusBadge({ status }: { status: string }) {
   const colors: Record<string, string> = {
     pending: "bg-amber-400/15 text-amber-300 border-amber-400/40",
     confirmed: "bg-sky-400/15 text-sky-300 border-sky-400/40",
-    completed: "bg-emerald-400/15 text-emerald-300 border-emerald-400/40",
+    completed: "bg-fuchsia-400/15 text-fuchsia-300 border-fuchsia-400/40",
     cancelled: "bg-red-400/15 text-red-300 border-red-400/40",
     new: "bg-amber-400/15 text-amber-300 border-amber-400/40",
     reviewing: "bg-sky-400/15 text-sky-300 border-sky-400/40",
-    accepted: "bg-emerald-400/15 text-emerald-300 border-emerald-400/40",
+    accepted: "bg-fuchsia-400/15 text-fuchsia-300 border-fuchsia-400/40",
     rejected: "bg-red-400/15 text-red-300 border-red-400/40",
   };
   return (
@@ -201,7 +201,7 @@ function StatusBadge({ status }: { status: string }) {
 function ViewChannelButton({ listing }: { listing: Listing }) {
   return listing.channelLink ? (
     <a
-      className={`${btnGhost} mt-2 w-full border-emerald-400/50 text-emerald-200 hover:bg-emerald-400/15`}
+      className={`${btnGhost} mt-2 w-full border-fuchsia-400/50 text-fuchsia-200 hover:bg-fuchsia-400/15`}
       href={listing.channelLink}
       target="_blank"
       rel="noreferrer"
@@ -232,7 +232,7 @@ function ListingCard({
         {listing.imageUrl && (
           <img src={listing.imageUrl} alt={listing.title} className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
         )}
-        <div className="floaty relative flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/30 bg-black/50 text-emerald-300 shadow-[0_0_24px_rgba(0,230,118,0.25)]">
+        <div className="floaty relative flex h-14 w-14 items-center justify-center rounded-2xl border border-fuchsia-300/30 bg-black/50 text-fuchsia-300 shadow-[0_0_24px_rgba(232,121,249,0.25)]">
           {meta.icon}
         </div>
         <div className="relative flex flex-col items-end gap-1.5">
@@ -249,11 +249,11 @@ function ListingCard({
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5">
-        <p className="text-[11px] font-bold tracking-widest text-emerald-300/90 uppercase">{meta.label}</p>
+        <p className="text-[11px] font-bold tracking-widest text-fuchsia-300/90 uppercase">{meta.label}</p>
         <h3 className="font-display mt-1 text-lg leading-snug font-bold">{listing.title}</h3>
         {listing.followers && (
           <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--dim)]">
-            <Users className="h-3.5 w-3.5 text-emerald-300" /> {listing.followers}
+            <Users className="h-3.5 w-3.5 text-fuchsia-300" /> {listing.followers}
           </p>
         )}
         <p className="mt-2 line-clamp-3 flex-1 text-sm whitespace-pre-line text-[var(--dim)]">{listing.description}</p>
@@ -563,12 +563,12 @@ export function App() {
   if (IS_ADMIN_PATH) {
     return (
       <div className="bubbles min-h-screen bg-[var(--bg)] text-[var(--text)]">
-        <header className="pt-safe sticky top-0 z-40 border-b border-[var(--border)]/70 bg-[#050807]/85 backdrop-blur-xl">
-          <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+        <header className="pt-safe sticky top-2 z-40 px-2 sm:top-3 sm:px-4">
+          <div className="pill-header mx-auto flex max-w-7xl items-center gap-3 rounded-full px-3 py-2 sm:px-4">
             <img
               src={logoImg}
               alt="AYAN TRUSTED DEALING owner"
-              className="h-11 w-11 shrink-0 rounded-full border border-emerald-400/40 object-cover shadow-[0_0_18px_rgba(0,230,118,0.35)]"
+              className="h-11 w-11 shrink-0 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_3px_rgba(245,196,81,.25),0_0_22px_rgba(245,196,81,.55)]"
             />
             <span className="font-display min-w-0 flex-1 text-sm font-extrabold sm:text-base">
               AYAN <span className="grad-text">Admin Panel</span>
@@ -592,7 +592,7 @@ export function App() {
               <img
                 src={logoImg}
                 alt="AYAN TRUSTED DEALING owner"
-                className="mx-auto h-24 w-24 rounded-full border border-emerald-400/40 object-cover shadow-[0_0_30px_rgba(0,230,118,0.35)]"
+                className="mx-auto h-24 w-24 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_4px_rgba(245,196,81,.25),0_0_34px_rgba(245,196,81,.6)]"
               />
               <h1 className="font-display mt-5 text-2xl font-extrabold">
                 Admin <span className="grad-text">Sign In</span>
@@ -623,7 +623,7 @@ export function App() {
               </button>
               <button
                 type="button"
-                className="mt-4 text-sm font-semibold text-emerald-300 underline-offset-4 transition hover:text-emerald-200 hover:underline"
+                className="mt-4 text-sm font-semibold text-fuchsia-300 underline-offset-4 transition hover:text-fuchsia-200 hover:underline"
                 onClick={() => setShowRecovery((v) => !v)}
                 aria-expanded={showRecovery}
               >
@@ -665,7 +665,7 @@ export function App() {
         )}
         {toast && (
           <div
-            className="pop-in fixed bottom-6 left-1/2 z-[60] w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-emerald-400/50 bg-[#0b1512] px-5 py-2.5 text-center text-sm font-semibold shadow-2xl"
+            className="pop-in fixed bottom-6 left-1/2 z-[60] w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-fuchsia-400/50 bg-[#22103f] px-5 py-2.5 text-center text-sm font-semibold shadow-2xl"
             role="status"
           >
             {toast}
@@ -678,8 +678,8 @@ export function App() {
   return (
     <div className="min-h-screen bg-[var(--bg)] text-[var(--text)]">
       {/* ---------- Header ---------- */}
-      <header className="pt-safe sticky top-0 z-40 border-b border-[var(--border)]/70 bg-[#050807]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
+      <header className="pt-safe sticky top-2 z-40 px-2 sm:top-3 sm:px-4">
+        <div className="pill-header mx-auto flex max-w-7xl items-center gap-3 rounded-full px-3 py-2 sm:px-4">
           <button
             type="button"
             className="flex min-w-0 items-center gap-3 text-left"
@@ -692,7 +692,7 @@ export function App() {
             <img
               src={logoImg}
               alt="AYAN TRUSTED DEALING owner"
-              className="h-11 w-11 shrink-0 rounded-full border border-emerald-400/40 object-cover shadow-[0_0_18px_rgba(0,230,118,0.35)]"
+              className="h-11 w-11 shrink-0 rounded-full border-2 border-amber-300 object-cover shadow-[0_0_0_3px_rgba(245,196,81,.25),0_0_22px_rgba(245,196,81,.55)]"
             />
             <span className="min-w-0">
               <span className="font-display block text-[13px] leading-tight font-extrabold break-words sm:text-base">
@@ -717,7 +717,7 @@ export function App() {
                 key={label as string}
                 type="button"
                 onClick={fn as () => void}
-                className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--dim)] transition hover:bg-emerald-400/10 hover:text-emerald-200"
+                className="rounded-lg px-3 py-2 text-sm font-semibold text-[var(--dim)] transition hover:bg-fuchsia-400/10 hover:text-fuchsia-200"
               >
                 {label as string}
               </button>
@@ -727,13 +727,13 @@ export function App() {
           <div className="ml-auto flex items-center gap-2 lg:ml-4">
             <button
               type="button"
-              className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-white/[0.03] transition hover:border-emerald-400/60"
+              className="relative flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--border)] bg-white/[0.03] transition hover:border-fuchsia-400/60"
               onClick={() => setCartOpen(true)}
               aria-label={`Open cart, ${cartCount} items`}
             >
               <ShoppingCart className="h-5 w-5" />
               {cartCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-emerald-400 px-1 text-[11px] font-extrabold text-black">
+                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-fuchsia-400 px-1 text-[11px] font-extrabold text-black">
                   {cartCount}
                 </span>
               )}
@@ -781,24 +781,24 @@ export function App() {
       ) : (
         <main>
           {/* ---------- Hero ---------- */}
-          <section className="bubbles relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(0,230,118,0.14),transparent_55%)]" />
-            <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-4 pt-12 pb-10 lg:grid-cols-2 lg:pt-20 lg:pb-16">
+          <section className="hero-lux relative overflow-hidden">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(217,70,239,0.28),transparent_55%),radial-gradient(ellipse_at_bottom,rgba(245,196,81,0.16),transparent_60%)]" />
+            <div className="relative mx-auto max-w-5xl px-4 pt-12 pb-10 text-center lg:pt-16 lg:pb-14">
               <div className="reveal revealed">
-                <p className="inline-flex items-center gap-2 rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-emerald-200">
+                <p className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/40 bg-fuchsia-400/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-fuchsia-200">
                   <Sparkles className="h-3.5 w-3.5" /> Pakistan’s trusted WhatsApp channel marketplace
                 </p>
                 <h1 className="font-display mt-5 text-4xl leading-[1.05] font-extrabold sm:text-5xl lg:text-6xl">
-                  WhatsApp Channels
+                  <span className="outline-text">WhatsApp Channels</span>
                   <br />
                   <span className="grad-text">Buy, Sell &amp; Promote</span>
                 </h1>
-                <p className="mt-5 max-w-xl text-base text-[var(--dim)] sm:text-lg">
+                <p className="mx-auto mt-5 max-w-2xl text-base text-[var(--dim)] sm:text-lg">
                   Buy ready-made channels, sell your channel at a fair price, and grow your followers
                   with professional promotion — all in one trusted marketplace, with every deal
                   confirmed in writing by email.
                 </p>
-                <div className="mt-7 flex flex-wrap gap-3">
+                <div className="mt-7 flex flex-wrap justify-center gap-3">
                   <button type="button" className={`${btnPrimary} glow-pulse px-7 py-3 text-base`} onClick={() => scrollToId("marketplace")}>
                     <ShoppingBag className="h-5 w-5" /> Browse the Marketplace
                   </button>
@@ -806,7 +806,7 @@ export function App() {
                     <TrendingUp className="h-5 w-5" /> Sell Your Channel
                   </button>
                 </div>
-                <div className="mt-8 flex flex-wrap gap-2.5">
+                <div className="mt-8 flex flex-wrap justify-center gap-2.5">
                   {[
                     `${listings.filter((l) => !l.isSample).length} live listings`,
                     listings.some((l) => l.isSample) ? "Sample listings clearly marked" : "6 categories",
@@ -817,13 +817,13 @@ export function App() {
                       key={chip}
                       className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-white/[0.03] px-3 py-1.5 text-xs font-semibold text-[var(--dim)]"
                     >
-                      <BadgeCheck className="h-3.5 w-3.5 text-emerald-300" /> {chip}
+                      <BadgeCheck className="h-3.5 w-3.5 text-fuchsia-300" /> {chip}
                     </span>
                   ))}
                 </div>
               </div>
-              <div className="relative mx-auto w-full max-w-sm lg:max-w-md">
-                <div className="owner-arch floaty-slow relative overflow-hidden rounded-t-[10rem] rounded-b-[2rem] border border-amber-300/40 shadow-[0_30px_80px_rgba(0,0,0,0.7),0_0_70px_rgba(245,196,81,0.25)]">
+              <div className="relative mx-auto mt-12 w-full max-w-sm sm:max-w-md">
+                <div className="owner-arch relative overflow-hidden rounded-t-[10rem] rounded-b-[2rem] border-2 border-amber-300/60 shadow-[0_30px_80px_rgba(0,0,0,0.7),0_0_80px_rgba(217,70,239,0.35)]">
                   <img
                     src={ownerImg}
                     alt="AYAN TRUSTED DEALING owner"
@@ -831,12 +831,12 @@ export function App() {
                   />
                   <p className="font-display absolute right-0 bottom-16 left-0 text-center text-sm font-extrabold tracking-[0.3em] text-amber-200 uppercase drop-shadow">Ayan Trusted Dealing</p>
                 </div>
-                <div className="floaty absolute -top-3 -left-2 rounded-2xl border border-emerald-400/40 bg-[#0b1512]/95 px-4 py-2.5 shadow-xl sm:-left-6">
+                <div className="floaty absolute -top-3 -left-2 rounded-2xl border border-fuchsia-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-left-6">
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Promotion</p>
-                  <p className="font-display text-sm font-extrabold text-emerald-300">Grow Your Followers</p>
+                  <p className="font-display text-sm font-extrabold text-fuchsia-300">Grow Your Followers</p>
                 </div>
                 <div
-                  className="floaty absolute -right-2 -bottom-3 rounded-2xl border border-amber-400/40 bg-[#0b1512]/95 px-4 py-2.5 shadow-xl sm:-right-4"
+                  className="floaty absolute -right-2 -bottom-3 rounded-2xl border border-amber-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-right-4"
                   style={{ animationDelay: "1.2s" }}
                 >
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Contact</p>
@@ -846,13 +846,13 @@ export function App() {
             </div>
 
             {/* Marquee */}
-            <div className="relative overflow-hidden border-y border-[var(--border)] bg-emerald-400/[0.06] py-3">
+            <div className="ticker-tilt relative overflow-hidden py-3">
               <div className="marquee-track gap-0">
                 {[0, 1].map((dup) => (
                   <div key={dup} className="flex shrink-0 items-center" aria-hidden={dup === 1}>
                     {marqueeItems.map((item) => (
-                      <span key={`${dup}-${item}`} className="font-display flex items-center gap-6 pr-6 text-sm font-bold whitespace-nowrap text-emerald-200/90">
-                        {item} <Sparkles className="h-4 w-4 text-emerald-400" />
+                      <span key={`${dup}-${item}`} className="font-display flex items-center gap-6 pr-6 text-sm font-extrabold tracking-wide whitespace-nowrap text-white">
+                        {item} <Sparkles className="h-4 w-4 text-amber-300" />
                       </span>
                     ))}
                   </div>
@@ -878,12 +878,12 @@ export function App() {
                   style={{ transitionDelay: `${i * 60}ms` }}
                   aria-label={`${tile.label} — ${tile.desc}`}
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/30 bg-gradient-to-br from-emerald-400/25 to-teal-500/10 text-emerald-300 transition group-hover:scale-110 group-hover:shadow-[0_0_26px_rgba(0,230,118,0.4)]">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-fuchsia-300/30 bg-gradient-to-br from-fuchsia-400/25 to-violet-500/10 text-fuchsia-300 transition group-hover:scale-110 group-hover:shadow-[0_0_26px_rgba(232,121,249,0.4)]">
                     {tile.icon}
                   </span>
                   <span className="font-display mt-4 block text-base font-extrabold sm:text-lg">{tile.label}</span>
                   <span className="mt-1 block text-sm text-[var(--dim)]">{tile.desc}</span>
-                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-emerald-300">
+                  <span className="mt-3 inline-flex items-center gap-1 text-sm font-bold text-fuchsia-300">
                     Explore <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                   </span>
                 </button>
@@ -938,8 +938,8 @@ export function App() {
                       aria-pressed={category === key}
                       className={`rounded-full px-4 py-2 text-sm font-bold transition ${
                         category === key
-                          ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-[#03130a] shadow-[0_0_20px_rgba(0,230,118,0.35)]"
-                          : "border border-[var(--border)] bg-white/[0.03] text-[var(--dim)] hover:border-emerald-400/50 hover:text-emerald-200"
+                          ? "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-400 text-[#2a0a3a] shadow-[0_0_20px_rgba(232,121,249,0.35)]"
+                          : "border border-[var(--border)] bg-white/[0.03] text-[var(--dim)] hover:border-fuchsia-400/50 hover:text-fuchsia-200"
                       }`}
                     >
                       {label}
@@ -989,7 +989,7 @@ export function App() {
                 .map((l, i) => (
                   <article
                     key={l.id}
-                    className={`${cardCls} reveal relative flex flex-col overflow-hidden p-6 ${i === 1 ? "border-emerald-400/60 shadow-[0_0_40px_rgba(0,230,118,0.18)]" : ""}`}
+                    className={`${cardCls} reveal relative flex flex-col overflow-hidden p-6 ${i === 1 ? "border-fuchsia-400/60 shadow-[0_0_40px_rgba(232,121,249,0.18)]" : ""}`}
                   >
                     {l.badge && (
                       <span className="absolute top-4 right-4 rounded-full bg-[var(--gold)] px-2.5 py-0.5 text-[11px] font-extrabold text-black">
@@ -997,7 +997,7 @@ export function App() {
                       </span>
                     )}
                     {l.imageUrl && <img src={l.imageUrl} alt={l.title} className="-mx-6 -mt-6 mb-4 aspect-[16/9] w-[calc(100%+3rem)] max-w-none object-cover" loading="lazy" />}
-                    <Megaphone className="h-8 w-8 text-emerald-300" />
+                    <Megaphone className="h-8 w-8 text-fuchsia-300" />
                     <h3 className="font-display mt-3 text-xl font-extrabold">{l.title}</h3>
                     {l.isSample && <p className="mt-1 text-xs font-bold text-amber-300">Sample package — live rates coming soon</p>}
                     <p className="font-display mt-3 text-3xl font-extrabold text-[var(--gold)]">
@@ -1010,7 +1010,7 @@ export function App() {
                         .filter((line) => line.trim().startsWith("•"))
                         .map((line) => (
                           <li key={line} className="flex items-start gap-2">
-                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-emerald-300" />
+                            <Check className="mt-0.5 h-4 w-4 shrink-0 text-fuchsia-300" />
                             {line.replace("•", "").trim()}
                           </li>
                         ))}
@@ -1047,7 +1047,7 @@ export function App() {
           <section id="sell" className="lux-sell mx-auto max-w-7xl scroll-mt-24 px-4 py-14">
             <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-2">
               <div className="reveal">
-                <p className="font-display text-xs font-bold tracking-[0.25em] text-emerald-300 uppercase">Sell Your Channel</p>
+                <p className="font-display text-xs font-bold tracking-[0.25em] text-fuchsia-300 uppercase">Sell Your Channel</p>
                 <h2 className="font-display mt-2 text-3xl font-extrabold sm:text-4xl">
                   Sell Your Channel at a <span className="grad-text">Fair Price</span>
                 </h2>
@@ -1063,7 +1063,7 @@ export function App() {
                     "We never ask for your OTP or verification code",
                   ].map((line) => (
                     <li key={line} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+                      <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-fuchsia-400/15 text-fuchsia-300">
                         <Check className="h-3.5 w-3.5" />
                       </span>
                       {line}
@@ -1073,7 +1073,7 @@ export function App() {
                 <img
                   src={logoImg}
                   alt="AYAN TRUSTED DEALING owner"
-                  className="floaty-slow mt-8 hidden aspect-[16/9] w-full rounded-3xl border border-emerald-400/25 object-cover object-[center_30%] lg:block"
+                  className="floaty-slow mt-8 hidden aspect-[16/9] w-full rounded-3xl border border-fuchsia-400/25 object-cover object-[center_30%] lg:block"
                 />
               </div>
               <SellForm token={token} user={user} showToast={showToast} />
@@ -1093,9 +1093,9 @@ export function App() {
                   {[1, 2, 3].map((n) => (
                     <div
                       key={n}
-                      className="reveal flex aspect-[4/3] flex-col items-center justify-center rounded-3xl border border-dashed border-emerald-400/35 bg-gradient-to-br from-emerald-400/[0.07] to-transparent p-6 text-center"
+                      className="reveal flex aspect-[4/3] flex-col items-center justify-center rounded-3xl border border-dashed border-fuchsia-400/35 bg-gradient-to-br from-fuchsia-400/[0.07] to-transparent p-6 text-center"
                     >
-                      <ImageIcon className="h-10 w-10 text-emerald-300/70" />
+                      <ImageIcon className="h-10 w-10 text-fuchsia-300/70" />
                       <p className="font-display mt-3 font-bold">Deal Screenshot #{n}</p>
                       <p className="mt-1 text-sm text-[var(--dim)]">
                         A screenshot from a completed deal will be posted here soon.
@@ -1110,8 +1110,8 @@ export function App() {
                       {g.imageUrl ? (
                         <img src={g.imageUrl} alt={g.title} className="aspect-[4/3] w-full object-cover" loading="lazy" />
                       ) : (
-                        <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-emerald-400/15 to-transparent">
-                          <ImageIcon className="h-10 w-10 text-emerald-300/70" />
+                        <div className="flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-fuchsia-400/15 to-transparent">
+                          <ImageIcon className="h-10 w-10 text-fuchsia-300/70" />
                         </div>
                       )}
                       <figcaption className="p-4">
@@ -1139,7 +1139,7 @@ export function App() {
                   {post.imageUrl && <img src={post.imageUrl} alt={post.title} className="aspect-[16/9] w-full object-cover" loading="lazy" />}
                   <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-emerald-400/12 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-emerald-300 uppercase">
+                    <span className="rounded-full bg-fuchsia-400/12 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-fuchsia-300 uppercase">
                       {post.tag}
                     </span>
                     {post.isSample && (
@@ -1151,7 +1151,7 @@ export function App() {
                   <p className="mt-2 line-clamp-3 flex-1 text-sm text-[var(--dim)]">{post.excerpt}</p>
                   <button
                     type="button"
-                    className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-bold text-emerald-300 transition hover:gap-2.5"
+                    className="mt-4 inline-flex items-center gap-1.5 self-start text-sm font-bold text-fuchsia-300 transition hover:gap-2.5"
                     onClick={() => setBlogReader(post)}
                     aria-label={`Read the full article: ${post.title}`}
                   >
@@ -1173,7 +1173,7 @@ export function App() {
           </section>
 
           {/* ---------- Account safety ---------- */}
-          <section id="safety" className="lux-safety scroll-mt-24 border-y border-emerald-300/20">
+          <section id="safety" className="lux-safety scroll-mt-24 border-y border-fuchsia-300/20">
             <div className="mx-auto max-w-7xl px-4 py-14">
               <SectionHeading
                 kicker="Account Safety"
@@ -1204,7 +1204,7 @@ export function App() {
                   },
                 ].map((c) => (
                   <article key={c.title} className={`${cardCls} reveal p-6`}>
-                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-300/30 bg-emerald-400/10 text-emerald-300">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-fuchsia-300/30 bg-fuchsia-400/10 text-fuchsia-300">
                       {c.icon}
                     </span>
                     <h3 className="font-display mt-4 font-extrabold">{c.title}</h3>
@@ -1218,12 +1218,12 @@ export function App() {
                     {/* ---------- AYAN Official Channel WhatsApp channel ---------- */}
           <section id="ayan-channel" className="lux-channel mx-auto max-w-7xl scroll-mt-24 px-4 py-14">
             <div className={`${cardCls} reveal relative overflow-hidden p-8 text-center sm:p-12`}>
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-emerald-500/15 via-transparent to-teal-500/10" />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-fuchsia-500/15 via-transparent to-violet-500/10" />
               <div className="relative">
-                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-300/30 bg-emerald-400/10 text-emerald-300">
+                <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl border border-fuchsia-300/30 bg-fuchsia-400/10 text-fuchsia-300">
                   <Megaphone className="h-7 w-7" />
                 </span>
-                <p className="mt-5 text-[11px] font-bold tracking-[0.3em] text-emerald-300 uppercase">
+                <p className="mt-5 text-[11px] font-bold tracking-[0.3em] text-fuchsia-300 uppercase">
                   Our Official WhatsApp Channel
                 </p>
                 <h2 className="font-display mt-2 text-3xl font-extrabold sm:text-4xl">
@@ -1244,7 +1244,7 @@ export function App() {
                     <Megaphone className="h-5 w-5" /> Follow Our WhatsApp Channel
                   </a>
                 ) : (
-                  <p className="mt-7 inline-flex items-center gap-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-5 py-3 text-sm font-bold text-emerald-200">
+                  <p className="mt-7 inline-flex items-center gap-2 rounded-xl border border-fuchsia-400/30 bg-fuchsia-400/10 px-5 py-3 text-sm font-bold text-fuchsia-200">
                     <Megaphone className="h-4 w-4" /> Channel link coming soon
                   </p>
                 )}
@@ -1265,7 +1265,7 @@ export function App() {
                     aria-expanded={openFaq === i}
                   >
                     <span className="font-display font-bold">{faq.q}</span>
-                    <ChevronDown className={`h-5 w-5 shrink-0 text-emerald-300 transition ${openFaq === i ? "rotate-180" : ""}`} />
+                    <ChevronDown className={`h-5 w-5 shrink-0 text-fuchsia-300 transition ${openFaq === i ? "rotate-180" : ""}`} />
                   </button>
                   {openFaq === i && <p className="fade-in px-5 pb-5 text-sm text-[var(--dim)]">{faq.a}</p>}
                 </div>
@@ -1280,7 +1280,7 @@ export function App() {
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 md:grid-cols-4">
           <div className="md:col-span-2">
             <div className="flex items-center gap-3">
-              <img src={logoImg} alt="AYAN TRUSTED DEALING owner" className="h-11 w-11 rounded-full border border-emerald-400/40 object-cover" />
+              <img src={logoImg} alt="AYAN TRUSTED DEALING owner" className="h-11 w-11 rounded-full border-2 border-amber-300 object-cover" />
               <p className="font-display text-lg font-extrabold">
                 AYAN <span className="grad-text">TRUSTED</span> DEALING
               </p>
@@ -1291,7 +1291,7 @@ export function App() {
             </p>
             <a
               href={`mailto:${CONTACT_EMAIL}`}
-              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2.5 text-sm font-bold text-emerald-200 transition hover:bg-emerald-400/20"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl border border-fuchsia-400/40 bg-fuchsia-400/10 px-4 py-2.5 text-sm font-bold text-fuchsia-200 transition hover:bg-fuchsia-400/20"
             >
               <Mail className="h-4 w-4" /> {CONTACT_EMAIL}
             </a>
@@ -1300,28 +1300,28 @@ export function App() {
                 href={OWNER_CHANNEL_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 ml-0 inline-flex items-center gap-2 rounded-xl border border-emerald-400/40 bg-emerald-400/10 px-4 py-2.5 text-sm font-bold text-emerald-200 transition hover:bg-emerald-400/20 sm:ml-3"
+                className="mt-3 ml-0 inline-flex items-center gap-2 rounded-xl border border-fuchsia-400/40 bg-fuchsia-400/10 px-4 py-2.5 text-sm font-bold text-fuchsia-200 transition hover:bg-fuchsia-400/20 sm:ml-3"
               >
                 <Megaphone className="h-4 w-4" /> AYAN Official Channel on WhatsApp
               </a>
             ) : null}
           </div>
           <nav aria-label="Categories">
-            <p className="font-display text-sm font-extrabold tracking-widest text-emerald-300 uppercase">Categories</p>
+            <p className="font-display text-sm font-extrabold tracking-widest text-fuchsia-300 uppercase">Categories</p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--dim)]">
-              <li><button type="button" className="transition hover:text-emerald-200" onClick={() => goCategory("channels")}>Channels Buy &amp; Sell</button></li>
-              <li><button type="button" className="transition hover:text-emerald-200" onClick={() => scrollToId("promotion")}>Promotion</button></li>
-              <li><button type="button" className="transition hover:text-emerald-200" onClick={() => scrollToId("services")}>WhatsApp Services</button></li>
-              <li><button type="button" className="transition hover:text-emerald-200" onClick={() => scrollToId("services")}>WhatsApp Services</button></li>
-              <li><button type="button" className="transition hover:text-emerald-200" onClick={() => scrollToId("blog")}>Blog</button></li>
+              <li><button type="button" className="transition hover:text-fuchsia-200" onClick={() => goCategory("channels")}>Channels Buy &amp; Sell</button></li>
+              <li><button type="button" className="transition hover:text-fuchsia-200" onClick={() => scrollToId("promotion")}>Promotion</button></li>
+              <li><button type="button" className="transition hover:text-fuchsia-200" onClick={() => scrollToId("services")}>WhatsApp Services</button></li>
+              <li><button type="button" className="transition hover:text-fuchsia-200" onClick={() => scrollToId("services")}>WhatsApp Services</button></li>
+              <li><button type="button" className="transition hover:text-fuchsia-200" onClick={() => scrollToId("blog")}>Blog</button></li>
             </ul>
           </nav>
           <nav aria-label="Policies">
-            <p className="font-display text-sm font-extrabold tracking-widest text-emerald-300 uppercase">Policies &amp; Info</p>
+            <p className="font-display text-sm font-extrabold tracking-widest text-fuchsia-300 uppercase">Policies &amp; Info</p>
             <ul className="mt-4 space-y-2.5 text-sm text-[var(--dim)]">
               {POLICY_LINKS.map((p) => (
                 <li key={p.key}>
-                  <button type="button" className="transition hover:text-emerald-200" onClick={() => openPolicy(p.key)}>
+                  <button type="button" className="transition hover:text-fuchsia-200" onClick={() => openPolicy(p.key)}>
                     {p.label}
                   </button>
                 </li>
@@ -1342,14 +1342,14 @@ export function App() {
 
       {/* ---------- Cookie consent ---------- */}
       {cookieChoice === null && (
-        <div className="fade-in bottom-safe-offset-4 fixed inset-x-3 z-50 mx-auto max-w-2xl rounded-2xl border border-emerald-400/35 bg-[#0b1512]/97 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur" role="dialog" aria-label="Cookie consent">
+        <div className="fade-in bottom-safe-offset-4 fixed inset-x-3 z-50 mx-auto max-w-2xl rounded-2xl border border-fuchsia-400/35 bg-[#22103f]/97 p-4 shadow-[0_20px_60px_rgba(0,0,0,0.7)] backdrop-blur" role="dialog" aria-label="Cookie consent">
           <p className="text-sm">
             <span className="font-display font-extrabold">We use cookies</span>
             <span className="text-[var(--dim)]">
               {" "}— we may use cookies to keep the website running smoothly and, in future, to show
               advertisements. See our{" "}
             </span>
-            <button type="button" className="font-bold text-emerald-300 underline" onClick={() => openPolicy("privacy")}>
+            <button type="button" className="font-bold text-fuchsia-300 underline" onClick={() => openPolicy("privacy")}>
               Privacy Policy
             </button>
             <span className="text-[var(--dim)]"> for details.</span>
@@ -1367,7 +1367,7 @@ export function App() {
 
       {/* ---------- Toast ---------- */}
       {toast && (
-        <div className="pop-in fixed bottom-24 left-1/2 z-[60] w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-emerald-400/50 bg-[#0b1512] px-5 py-2.5 text-sm font-semibold shadow-2xl" role="status">
+        <div className="pop-in fixed bottom-24 left-1/2 z-[60] w-max max-w-[92vw] -translate-x-1/2 rounded-full border border-fuchsia-400/50 bg-[#22103f] px-5 py-2.5 text-sm font-semibold shadow-2xl" role="status">
           {toast}
         </div>
       )}
@@ -1417,7 +1417,7 @@ export function App() {
       {/* ---------- Popup ad (once per sign-in, before dashboard) ---------- */}
       {popupAd && (
         <div className="fade-in fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Advertisement popup">
-          <div className="pop-in relative w-full max-w-md overflow-hidden rounded-3xl border border-emerald-400/40 bg-[var(--surface)] shadow-[0_30px_90px_rgba(0,0,0,0.8),0_0_50px_rgba(0,230,118,0.2)]">
+          <div className="pop-in relative w-full max-w-md overflow-hidden rounded-3xl border border-fuchsia-400/40 bg-[var(--surface)] shadow-[0_30px_90px_rgba(0,0,0,0.8),0_0_50px_rgba(232,121,249,0.2)]">
             <p className="absolute top-3 left-4 text-[10px] font-bold tracking-[0.3em] text-white/60 uppercase">Advertisement</p>
             <button
               type="button"
@@ -1469,7 +1469,7 @@ export function App() {
           <article className="pop-in max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:rounded-3xl sm:p-8">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <span className="rounded-full bg-emerald-400/12 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-emerald-300 uppercase">
+                <span className="rounded-full bg-fuchsia-400/12 px-2.5 py-0.5 text-[11px] font-extrabold tracking-wide text-fuchsia-300 uppercase">
                   {blogReader.tag}
                 </span>
                 {blogReader.imageUrl && <img src={blogReader.imageUrl} alt={blogReader.title} className="mb-4 aspect-[16/9] w-full rounded-2xl object-cover" />}
@@ -1478,7 +1478,7 @@ export function App() {
               </div>
               <button
                 type="button"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-emerald-400/60"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] transition hover:border-fuchsia-400/60"
                 onClick={() => setBlogReader(null)}
                 aria-label="Close article"
               >
@@ -1490,7 +1490,7 @@ export function App() {
             </div>
             <div className="mt-8 rounded-2xl border border-[var(--border)] bg-black/30 p-4 text-sm text-[var(--dim)]">
               Have a question? Email us at{" "}
-              <a className="font-bold break-all text-emerald-300" href={`mailto:${CONTACT_EMAIL}`}>
+              <a className="font-bold break-all text-fuchsia-300" href={`mailto:${CONTACT_EMAIL}`}>
                 {CONTACT_EMAIL}
               </a>
             </div>
@@ -1551,12 +1551,12 @@ function SellForm({
   if (done) {
     return (
       <div className={`${cardCls} reveal revealed p-8 text-center`}>
-        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+        <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-400/15 text-fuchsia-300">
           <Check className="h-8 w-8" />
         </span>
         <h3 className="font-display mt-4 text-xl font-extrabold">Request Received!</h3>
         <p className="mt-2 text-sm text-[var(--dim)]">
-          Your channel details have been saved. We will email <b className="text-emerald-200">{form.email}</b> with
+          Your channel details have been saved. We will email <b className="text-fuchsia-200">{form.email}</b> with
           the next steps. In a hurry? You can also email us directly at {CONTACT_EMAIL}.
         </p>
         <button type="button" className={`${btnGhost} mt-6`} onClick={() => setDone(false)}>
@@ -1685,7 +1685,7 @@ function CartDrawer({
       <div className="slide-in-right absolute top-0 right-0 flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[#08110d] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[var(--border)] p-5">
           <h2 className="font-display flex items-center gap-2 text-lg font-extrabold">
-            <ShoppingCart className="h-5 w-5 text-emerald-300" /> Your Cart
+            <ShoppingCart className="h-5 w-5 text-fuchsia-300" /> Your Cart
           </h2>
           <button type="button" className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)]" onClick={onClose} aria-label="Close cart">
             <X className="h-5 w-5" />
@@ -1695,13 +1695,13 @@ function CartDrawer({
         <div className="flex-1 overflow-y-auto p-5">
           {placed ? (
             <div className="pop-in text-center">
-              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-emerald-400/15 text-emerald-300">
+              <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-fuchsia-400/15 text-fuchsia-300">
                 <Check className="h-8 w-8" />
               </span>
               <h3 className="font-display mt-4 text-xl font-extrabold">Order #{placed.id} Placed Successfully!</h3>
               <p className="mt-2 text-sm text-[var(--dim)]">
                 Total: <b className="text-[var(--gold)]">{rs(placed.totalPkr)}</b>. To confirm the deal,
-                please email us — we will reply to <b className="text-emerald-200">{placed.customerEmail}</b>.
+                please email us — we will reply to <b className="text-fuchsia-200">{placed.customerEmail}</b>.
               </p>
               <div className="mt-5 space-y-2 text-left">
                 {placed.items.map((i) => (
@@ -1715,7 +1715,7 @@ function CartDrawer({
                 <Mail className="h-4 w-4" /> Confirm This Deal by Email
               </a>
               <p className="mt-3 text-sm text-[var(--dim)]">
-                Or email us directly at <b className="text-emerald-200">{CONTACT_EMAIL}</b>
+                Or email us directly at <b className="text-fuchsia-200">{CONTACT_EMAIL}</b>
               </p>
               <button type="button" className={`${btnGhost} mt-4 w-full py-3`} onClick={onDashboard}>
                 <LayoutDashboard className="h-4 w-4" /> View Order in Dashboard
@@ -1799,7 +1799,7 @@ function CartDrawer({
                   </p>
                 </form>
               ) : (
-                <div className="mt-5 rounded-2xl border border-emerald-400/35 bg-emerald-400/[0.07] p-5 text-center">
+                <div className="mt-5 rounded-2xl border border-fuchsia-400/35 bg-fuchsia-400/[0.07] p-5 text-center">
                   <p className="font-display font-bold">Sign in to complete your order</p>
                   <p className="mt-1 text-sm text-[var(--dim)]">With an account, you can track your orders in your dashboard.</p>
                   <button type="button" className={`${btnPrimary} mt-4 w-full py-3`} onClick={onSignIn}>
@@ -1910,7 +1910,7 @@ function AuthModal({
             {mode === "signup" ? "Already have an account? " : "New to AH Channel Dealing? "}
             <button
               type="button"
-              className="font-bold text-emerald-300"
+              className="font-bold text-fuchsia-300"
               onClick={() => {
                 setError("");
                 setMode(mode === "signup" ? "signin" : "signup");
@@ -1946,7 +1946,7 @@ function Dashboard({
   return (
     <main className="bubbles mx-auto max-w-7xl px-4 py-10">
       <div className="reveal revealed flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-center">
-        <span className="flex h-16 w-16 items-center justify-center rounded-3xl border border-emerald-400/40 bg-emerald-400/10 font-display text-2xl font-extrabold text-emerald-300">
+        <span className="flex h-16 w-16 items-center justify-center rounded-3xl border border-fuchsia-400/40 bg-fuchsia-400/10 font-display text-2xl font-extrabold text-fuchsia-300">
           {user.name.charAt(0).toUpperCase()}
         </span>
         <div className="min-w-0 flex-1">
@@ -1973,7 +1973,7 @@ function Dashboard({
           },
         ].map((s) => (
           <div key={s.label} className={`${cardCls} reveal revealed w-full min-w-0 p-5 sm:p-6`}>
-            <span className="text-emerald-300">{s.icon}</span>
+            <span className="text-fuchsia-300">{s.icon}</span>
             <p className="font-display mt-3 text-2xl font-extrabold">{s.value}</p>
             <p className="text-sm text-[var(--dim)]">{s.label}</p>
           </div>
@@ -2010,7 +2010,7 @@ function Dashboard({
                 </ul>
                 {o.note && <p className="mt-2 text-sm text-[var(--dim)]">Note: {o.note}</p>}
                 <a
-                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-emerald-300"
+                  className="mt-3 inline-flex items-center gap-1.5 text-sm font-bold text-fuchsia-300"
                   href={`mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(`About order #${o.id}`)}`}
                 >
                   <Mail className="h-4 w-4" /> Email us about this order
@@ -2058,7 +2058,7 @@ function AdminSectionHeader({ title, desc, count }: { title: string; desc: strin
         <h2 className="font-display text-xl font-extrabold break-words sm:text-2xl">{title}</h2>
         <p className="mt-1 max-w-2xl text-sm text-[var(--dim)]">{desc}</p>
       </div>
-      {count && <span className="rounded-full border border-emerald-400/40 bg-emerald-400/10 px-3 py-1 text-xs font-extrabold text-emerald-200">{count}</span>}
+      {count && <span className="rounded-full border border-fuchsia-400/40 bg-fuchsia-400/10 px-3 py-1 text-xs font-extrabold text-fuchsia-200">{count}</span>}
     </div>
   );
 }
@@ -2066,7 +2066,7 @@ function AdminSectionHeader({ title, desc, count }: { title: string; desc: strin
 function AdminEmpty({ title, desc }: { title: string; desc: string }) {
   return (
     <div className={`${cardCls} w-full min-w-0 px-5 py-12 text-center sm:px-6`}>
-      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300">
+      <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-fuchsia-400/10 text-fuchsia-300">
         <ClipboardList className="h-7 w-7" />
       </span>
       <p className="font-display mt-4 text-lg font-bold">{title}</p>
@@ -2077,10 +2077,10 @@ function AdminEmpty({ title, desc }: { title: string; desc: string }) {
 
 function AdminStat({ label, value, hint, icon, onClick }: { label: string; value: string; hint: string; icon: ReactNode; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`${cardCls} group w-full min-w-0 p-5 text-left transition hover:border-emerald-400/60 hover:bg-emerald-400/[0.04]`}>
+    <button type="button" onClick={onClick} className={`${cardCls} group w-full min-w-0 p-5 text-left transition hover:border-fuchsia-400/60 hover:bg-fuchsia-400/[0.04]`}>
       <span className="flex items-center justify-between gap-3">
         <span className="text-[11px] font-extrabold tracking-[0.14em] text-[var(--dim)] uppercase">{label}</span>
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-400/10 text-emerald-300 transition group-hover:scale-105">{icon}</span>
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-fuchsia-400/10 text-fuchsia-300 transition group-hover:scale-105">{icon}</span>
       </span>
       <span className="font-display mt-3 block text-3xl font-extrabold break-words">{value}</span>
       <span className="mt-1 block text-xs text-[var(--dim)]">{hint}</span>
@@ -2179,13 +2179,13 @@ function AdminPanel({
   return (
     <main className="mx-auto w-full max-w-7xl overflow-x-clip px-3 py-6 sm:px-4 sm:py-10">
       <div className={`${cardCls} relative overflow-hidden p-5 sm:p-8`}>
-        <div className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-emerald-400/15 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 right-0 h-56 w-56 rounded-full bg-fuchsia-400/15 blur-3xl" />
         <div className="relative flex flex-wrap items-center gap-4">
-          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-emerald-400/40 bg-emerald-400/10 text-emerald-300 shadow-[0_0_24px_rgba(0,230,118,0.25)]">
+          <span className="flex h-14 w-14 items-center justify-center rounded-2xl border border-fuchsia-400/40 bg-fuchsia-400/10 text-fuchsia-300 shadow-[0_0_24px_rgba(232,121,249,0.25)]">
             <ShieldCheck className="h-7 w-7" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-extrabold tracking-[0.22em] text-emerald-300 uppercase">Administrator Dashboard</p>
+            <p className="text-[11px] font-extrabold tracking-[0.22em] text-fuchsia-300 uppercase">Administrator Dashboard</p>
             <h1 className="font-display mt-1 text-2xl font-extrabold break-words sm:text-4xl">Admin <span className="grad-text">Panel</span></h1>
             <p className="mt-1.5 max-w-2xl text-sm text-[var(--dim)]">Manage listings, orders, sell requests, blog posts, the deal gallery, and the popup advertisement from one secure place.</p>
           </div>
@@ -2216,9 +2216,9 @@ function AdminPanel({
             {tabs.map((t) => (
               <button key={t.key} type="button" role="tab" aria-selected={tab === t.key}
                 onClick={() => { setTab(t.key); setSearch(""); setConfirmKey(""); }}
-                className={`flex w-full min-w-0 items-center gap-2 rounded-xl px-3 py-3 text-left text-[13px] leading-tight font-bold transition sm:text-sm lg:w-full ${tab === t.key ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-[#03130a] shadow-[0_8px_24px_rgba(0,230,118,0.25)]" : "text-[var(--dim)] hover:bg-white/[0.04] hover:text-emerald-200"}`}>
+                className={`flex w-full min-w-0 items-center gap-2 rounded-xl px-3 py-3 text-left text-[13px] leading-tight font-bold transition sm:text-sm lg:w-full ${tab === t.key ? "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-400 text-[#2a0a3a] shadow-[0_8px_24px_rgba(232,121,249,0.25)]" : "text-[var(--dim)] hover:bg-white/[0.04] hover:text-fuchsia-200"}`}>
                 {t.icon}<span className="min-w-0 flex-1 text-left break-words">{t.label}</span>
-                {typeof t.count === "number" && <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${tab === t.key ? "bg-black/20 text-[#03130a]" : t.alert ? "bg-amber-400/20 text-amber-200" : "bg-white/[0.06] text-[var(--dim)]"}`}>{t.count}</span>}
+                {typeof t.count === "number" && <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${tab === t.key ? "bg-black/20 text-[#2a0a3a]" : t.alert ? "bg-amber-400/20 text-amber-200" : "bg-white/[0.06] text-[var(--dim)]"}`}>{t.count}</span>}
               </button>
             ))}
           </div>
@@ -2250,14 +2250,14 @@ function AdminPanel({
               </div>
               <div className="mt-6 grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
                 <div className={`${cardCls} w-full min-w-0 p-4 sm:p-5`}>
-                  <div className="flex items-center justify-between gap-3"><h3 className="font-display text-lg font-extrabold">Recent Orders</h3><button type="button" className="text-sm font-bold text-emerald-300 hover:underline" onClick={() => setTab("orders")}>View all</button></div>
+                  <div className="flex items-center justify-between gap-3"><h3 className="font-display text-lg font-extrabold">Recent Orders</h3><button type="button" className="text-sm font-bold text-fuchsia-300 hover:underline" onClick={() => setTab("orders")}>View all</button></div>
                   {d.orders.length === 0 ? <p className="py-8 text-center text-sm text-[var(--dim)]">No orders yet. New orders will appear here.</p> : (
                     <ul className="mt-4 divide-y divide-[var(--border)]">{d.orders.slice(0,5).map((o) => (
                       <li key={o.id} className="flex flex-wrap items-center gap-2 py-3 text-sm"><span className="font-bold">Order #{o.id}</span><StatusBadge status={o.status} /><span className="text-[var(--dim)]">{o.customerName}</span><span className="ml-auto font-bold text-[var(--gold)]">{rs(o.totalPkr)}</span></li>))}
                     </ul>)}
                 </div>
                 <div className={`${cardCls} w-full min-w-0 p-4 sm:p-5`}>
-                  <div className="flex items-center justify-between gap-3"><h3 className="font-display text-lg font-extrabold">Recent Sell Requests</h3><button type="button" className="text-sm font-bold text-emerald-300 hover:underline" onClick={() => setTab("sell")}>View all</button></div>
+                  <div className="flex items-center justify-between gap-3"><h3 className="font-display text-lg font-extrabold">Recent Sell Requests</h3><button type="button" className="text-sm font-bold text-fuchsia-300 hover:underline" onClick={() => setTab("sell")}>View all</button></div>
                   {d.sellRequests.length === 0 ? <p className="py-8 text-center text-sm text-[var(--dim)]">No sell requests yet. New requests will appear here.</p> : (
                     <ul className="mt-4 divide-y divide-[var(--border)]">{d.sellRequests.slice(0,5).map((r) => (
                       <li key={r.id} className="flex flex-wrap items-center gap-2 py-3 text-sm"><span className="max-w-[55%] truncate font-bold">{r.channelName}</span><StatusBadge status={r.status} /><span className="ml-auto text-[var(--dim)]">{fmtDate(r.createdAt)}</span></li>))}
@@ -2265,7 +2265,7 @@ function AdminPanel({
                 </div>
               </div>
               <div className={`${cardCls} mt-6 flex flex-wrap items-center gap-4 p-4 sm:p-5`}>
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-400/10 text-emerald-300"><Megaphone className="h-5 w-5" /></span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-fuchsia-400/10 text-fuchsia-300"><Megaphone className="h-5 w-5" /></span>
                 <div className="min-w-0 flex-1"><p className="font-display font-extrabold">Popup Advertisement</p><p className="text-sm break-words text-[var(--dim)]">{d.popup.enabled ? `Live after sign-in: ${d.popup.title}` : "Currently switched off. Turn it on to show an offer after sign-in."}</p></div>
                 <button type="button" className={btnGhost} onClick={() => setTab("popup")}>Manage Popup</button>
               </div>
@@ -2346,7 +2346,7 @@ function AdminPanel({
                   </div>
                   <p className="mt-2 text-sm">
                     {o.customerName} •{" "}
-                    <a className="font-bold break-all text-emerald-300" href={`mailto:${o.customerEmail}?subject=${encodeURIComponent(`Order #${o.id} — AYAN TRUSTED DEALING`)}`}>
+                    <a className="font-bold break-all text-fuchsia-300" href={`mailto:${o.customerEmail}?subject=${encodeURIComponent(`Order #${o.id} — AYAN TRUSTED DEALING`)}`}>
                       {o.customerEmail}
                     </a>
                   </p>
@@ -2395,7 +2395,7 @@ function AdminPanel({
                   </div>
                   <p className="mt-2 text-sm">
                     {s.name} •{" "}
-                    <a className="font-bold break-all text-emerald-300" href={`mailto:${s.email}?subject=${encodeURIComponent(`About your channel "${s.channelName}"`)}`}>
+                    <a className="font-bold break-all text-fuchsia-300" href={`mailto:${s.email}?subject=${encodeURIComponent(`About your channel "${s.channelName}"`)}`}>
                       {s.email}
                     </a>
                     {s.followers && <span className="text-[var(--dim)]"> • {s.followers} followers</span>}
@@ -2403,7 +2403,7 @@ function AdminPanel({
                   {s.channelLink && (
                     <p className="mt-1 text-sm break-all text-[var(--dim)]">
                       Link:{" "}
-                      <a className="text-emerald-300 underline" href={s.channelLink} target="_blank" rel="noreferrer">
+                      <a className="text-fuchsia-300 underline" href={s.channelLink} target="_blank" rel="noreferrer">
                         {s.channelLink}
                       </a>
                     </p>
@@ -2529,7 +2529,7 @@ function AdminPanel({
               {d.users.filter((u) => match(u.name, u.email)).length === 0 && <AdminEmpty title="No users found" desc={q ? "No user matches your search." : "No registered users yet."} />}
               {d.users.filter((u) => match(u.name, u.email)).map((u) => (
                 <article key={u.id} className={`${cardCls} reveal revealed flex flex-wrap items-center gap-3 p-4`} >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/10 font-display font-extrabold text-emerald-300">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-fuchsia-400/10 font-display font-extrabold text-fuchsia-300">
                     {u.name.charAt(0).toUpperCase()}
                   </span>
                   <div className="min-w-0 flex-1 basis-[calc(100%-3.5rem)] sm:basis-auto">
@@ -2607,7 +2607,7 @@ function PopupForm({
           <span className="font-display text-sm font-bold">Popup Advertisement is {enabled ? "ON" : "OFF"}</span>
           <input
             type="checkbox"
-            className="h-6 w-6 accent-emerald-400"
+            className="h-6 w-6 accent-fuchsia-400"
             checked={enabled}
             onChange={(e) => setEnabled(e.target.checked)}
             aria-label="Switch the popup advertisement on or off"
@@ -2642,7 +2642,7 @@ function PopupForm({
 
       <div className="reveal revealed">
         <p className="font-display mb-3 text-sm font-extrabold tracking-widest text-[var(--dim)] uppercase">Live Preview</p>
-        <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-emerald-400/40 bg-[var(--surface)] shadow-2xl">
+        <div className="relative mx-auto w-full max-w-md overflow-hidden rounded-3xl border border-fuchsia-400/40 bg-[var(--surface)] shadow-2xl">
           <p className="absolute top-3 left-4 z-10 text-[10px] font-bold tracking-[0.3em] text-white/60 uppercase">Advertisement</p>
           <img
             src={imageUrl.trim() || logoImg}
@@ -2786,7 +2786,7 @@ function ListingForm({
             <input id="listing-badge" {...FIELDS.saveListing.badge} className={inputCls} value={badge} onChange={(e) => setBadge(e.target.value)} placeholder="Hot Deal / Popular" />
           </div>
           <label className="flex cursor-pointer items-center gap-2.5 pb-2.5 text-sm font-semibold sm:items-end">
-            <input type="checkbox" className="h-5 w-5 accent-emerald-400" checked={active} onChange={(e) => setActive(e.target.checked)} aria-label="Show this listing on the website" />
+            <input type="checkbox" className="h-5 w-5 accent-fuchsia-400" checked={active} onChange={(e) => setActive(e.target.checked)} aria-label="Show this listing on the website" />
             Show on website
           </label>
         </div>
@@ -2817,7 +2817,7 @@ function ListingForm({
           </div>
           <p className="mt-1.5 text-xs text-[var(--dim)]">Paste the real WhatsApp channel link — the channel image is fetched automatically and visitors open the channel with the View Channel button. Leave blank until the link is ready — the button then shows "Link Coming Soon".</p>
           {imageStatus && (
-            <p className="mt-2 rounded-xl border border-emerald-400/30 bg-emerald-400/10 px-3 py-2 text-sm text-emerald-100" role="status">{imageStatus}</p>
+            <p className="mt-2 rounded-xl border border-fuchsia-400/30 bg-fuchsia-400/10 px-3 py-2 text-sm text-fuchsia-100" role="status">{imageStatus}</p>
           )}
         </div>
         <ImageUploadField
@@ -3296,8 +3296,8 @@ function PolicyPage({ pageKey, onBack, openPolicy }: { pageKey: PolicyKey; onBac
             aria-current={p.key === pageKey ? "page" : undefined}
             className={`rounded-full px-4 py-2 text-sm font-bold transition ${
               p.key === pageKey
-                ? "bg-gradient-to-r from-emerald-400 to-teal-500 text-[#03130a]"
-                : "border border-[var(--border)] bg-white/[0.03] text-[var(--dim)] hover:border-emerald-400/50 hover:text-emerald-200"
+                ? "bg-gradient-to-r from-fuchsia-500 via-violet-500 to-amber-400 text-[#2a0a3a]"
+                : "border border-[var(--border)] bg-white/[0.03] text-[var(--dim)] hover:border-fuchsia-400/50 hover:text-fuchsia-200"
             }`}
           >
             {p.label}
@@ -3329,8 +3329,8 @@ function OwnerRecoveryCard({ onDone }: { onDone: () => void }) {
   });
   if (done) {
     return (
-      <div className="mt-5 rounded-2xl border border-emerald-400/40 bg-emerald-400/10 p-5 text-left" role="status">
-        <ShieldCheck className="h-7 w-7 text-emerald-300" />
+      <div className="mt-5 rounded-2xl border border-fuchsia-400/40 bg-fuchsia-400/10 p-5 text-left" role="status">
+        <ShieldCheck className="h-7 w-7 text-fuchsia-300" />
         <p className="font-display mt-2 font-extrabold">Owner password reset successfully.</p>
         <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
           All previous sessions have been signed out. Please sign in above with your owner email
@@ -3357,7 +3357,7 @@ function OwnerRecoveryCard({ onDone }: { onDone: () => void }) {
       }}
     >
       <h2 className="font-display flex items-center gap-2 text-base font-extrabold">
-        <Lock className="h-5 w-5 text-emerald-300" /> Reset Owner Password
+        <Lock className="h-5 w-5 text-fuchsia-300" /> Reset Owner Password
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
         Enter your private recovery code, then choose a new password. If you have forgotten which
@@ -3450,7 +3450,7 @@ function AdminSetupCard({ token, onClaimed }: { token: string; onClaimed: () => 
   if (done) {
     return (
       <div className={`${cardCls} reveal revealed mt-8 p-6 text-center`}>
-        <ShieldCheck className="mx-auto h-8 w-8 text-emerald-300" />
+        <ShieldCheck className="mx-auto h-8 w-8 text-fuchsia-300" />
         <p className="font-display mt-2 font-extrabold">Congratulations — you are now an administrator.</p>
         <p className="mt-1 text-sm text-[var(--dim)]">The Admin Panel will now open on this page.</p>
       </div>
@@ -3467,7 +3467,7 @@ function AdminSetupCard({ token, onClaimed }: { token: string; onClaimed: () => 
       }}
     >
       <h2 className="font-display flex items-center gap-2 text-lg font-extrabold">
-        <ShieldCheck className="h-5 w-5 text-emerald-300" /> Owner Setup — Activate Admin Access
+        <ShieldCheck className="h-5 w-5 text-fuchsia-300" /> Owner Setup — Activate Admin Access
       </h2>
       <p className="mt-2 text-sm leading-relaxed text-[var(--dim)]">
         If you are the owner of this website, enter your private owner setup code below to grant
