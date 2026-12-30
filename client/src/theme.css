@@ -270,3 +270,11 @@ h1.font-display,h2.font-display{line-height:1.15}
 /* spark orbit radius scales with logo via container: use fixed offsets per size instead */
 .circle-logo .spark{top:50%;left:50%;margin:-2.5px}
 @media (prefers-reduced-motion: reduce){.circle-logo::before,.circle-logo::after,.circle-logo .spark{animation:none}}
+
+/* AYAN stage: big round DP only, luxury backdrop behind the name */
+.ayan-stage{border-radius:2.5rem;border:1px solid rgba(245,196,81,.35);background:radial-gradient(ellipse at 50% 0%,rgba(245,196,81,.38),transparent 55%),radial-gradient(ellipse at 12% 85%,rgba(217,70,239,.42),transparent 58%),radial-gradient(ellipse at 88% 80%,rgba(124,58,237,.45),transparent 58%),linear-gradient(165deg,#4c1d95,#2a0f4d 55%,#701a75 130%);box-shadow:0 34px 90px rgba(0,0,0,.65),0 0 70px rgba(217,70,239,.30),inset 0 0 60px rgba(245,196,81,.10);overflow:hidden}
+.ayan-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);background-size:250% 100%;animation:shine 5s ease-in-out infinite;pointer-events:none}
+.ayan-stage::after{content:"";position:absolute;left:50%;top:46%;width:340px;height:340px;transform:translate(-50%,-50%);border-radius:9999px;background:radial-gradient(circle,rgba(245,196,81,.34),rgba(217,70,239,.20) 55%,transparent 72%);filter:blur(6px);pointer-events:none}
+.ayan-backdrop{position:absolute;left:50%;top:1%;transform:translateX(-50%);font-size:clamp(4.5rem,16vw,8.5rem);font-weight:900;letter-spacing:.08em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(245,196,81,.38);text-shadow:0 0 46px rgba(217,70,239,.45);white-space:nowrap;pointer-events:none;user-select:none}
+.hero-lux{background:radial-gradient(ellipse at 50% -10%,rgba(232,121,249,.42),transparent 55%),radial-gradient(ellipse at 8% 55%,rgba(124,58,237,.38),transparent 55%),radial-gradient(ellipse at 94% 50%,rgba(245,196,81,.24),transparent 55%),linear-gradient(180deg,#340f5e,#1b0836 60%,#150826)}
+@media (prefers-reduced-motion: reduce){.ayan-stage::before{animation:none}}

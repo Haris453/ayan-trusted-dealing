@@ -42,7 +42,6 @@ import { actionFields } from "./fields";
 import type { Actions } from "./types";
 import { api, type ApiResponse } from "./api";
 import logoImg from "./assets/logo";
-import ownerImg from "./assets/owner";
 
 const FIELDS = actionFields<Actions>();
 const CONTACT_EMAIL = "ayaanfida786@gmail.com";
@@ -828,24 +827,21 @@ export function App() {
                   ))}
                 </div>
               </div>
-              <div className="relative mx-auto mt-12 mb-12 w-full max-w-sm sm:max-w-md">
-                <div className="owner-arch relative overflow-hidden rounded-t-[10rem] rounded-b-[2rem] border-2 border-amber-300/60 shadow-[0_30px_80px_rgba(0,0,0,0.7),0_0_80px_rgba(217,70,239,0.35)]">
-                  <img
-                    src={ownerImg}
-                    alt="AYAN TRUSTED DEALING owner"
-                    className="owner-glow mx-auto aspect-[3/4] w-full object-contain object-bottom pt-6"
-                  />
-                  <p className="font-display absolute right-0 bottom-16 left-0 text-center text-sm font-extrabold tracking-[0.3em] text-amber-200 uppercase drop-shadow">Ayan Trusted Dealing</p>
+              <div className="ayan-stage relative mx-auto mt-12 mb-10 w-full max-w-lg px-2 pt-16 pb-10">
+                <p className="ayan-backdrop font-display" aria-hidden="true">AYAN</p>
+                <div className="relative z-10 flex flex-col items-center">
+                  <div className="floaty-slow">
+                    <CircleLogo size={180} />
+                  </div>
+                  <p className="font-display mt-12 text-center text-base font-extrabold tracking-[0.35em] text-amber-200 uppercase drop-shadow sm:text-lg">Ayan Trusted Dealing</p>
+                  <p className="mt-2 text-center text-sm font-semibold text-fuchsia-200/90">Trusted WhatsApp Channel Dealing</p>
                 </div>
-                <div className="absolute -bottom-10 left-1/2 z-10 -translate-x-1/2">
-                  <CircleLogo size={84} />
-                </div>
-                <div className="floaty absolute -top-3 -left-2 rounded-2xl border border-fuchsia-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-left-6">
+                <div className="floaty absolute top-2 left-2 z-20 hidden sm:block rounded-2xl border border-fuchsia-400/40 bg-[#2a0f4d]/95 px-4 py-2.5 shadow-xl">
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Promotion</p>
                   <p className="font-display text-sm font-extrabold text-fuchsia-300">Grow Your Followers</p>
                 </div>
                 <div
-                  className="floaty absolute -right-2 bottom-24 rounded-2xl border border-amber-400/40 bg-[#22103f]/95 px-4 py-2.5 shadow-xl sm:-right-4"
+                  className="floaty absolute top-2 right-2 z-20 hidden sm:block rounded-2xl border border-amber-400/40 bg-[#2a0f4d]/95 px-4 py-2.5 shadow-xl"
                   style={{ animationDelay: "1.2s" }}
                 >
                   <p className="text-[11px] tracking-widest text-[var(--dim)] uppercase">Contact</p>
@@ -1079,11 +1075,11 @@ export function App() {
                     </li>
                   ))}
                 </ul>
-                <img
-                  src={logoImg}
-                  alt="AYAN TRUSTED DEALING owner"
-                  className="floaty-slow mt-8 hidden aspect-[16/9] w-full rounded-3xl border border-fuchsia-400/25 object-cover object-[center_30%] lg:block"
-                />
+                <div className="mt-8 hidden justify-center lg:flex">
+                  <div className="floaty-slow">
+                    <CircleLogo size={168} />
+                  </div>
+                </div>
               </div>
               <SellForm token={token} user={user} showToast={showToast} />
             </div>
